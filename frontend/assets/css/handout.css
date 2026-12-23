@@ -1,0 +1,168 @@
+/* Handouts use the light theme, on white, to save ink. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: var(--space-3) clamp(20px, 5vw, 48px) var(--space-8);
+  background: var(--surface);
+  line-height: 1.55;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+h1,
+h2,
+h3 {
+  break-after: avoid;
+}
+
+h1 {
+  margin: 0 0 var(--space-2);
+  font-size: 2.75rem;
+}
+
+h2 {
+  margin: var(--space-5) 0 var(--space-1);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 1.125rem;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+.check {
+  list-style: none;
+}
+
+.check::before {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0 0.6rem 0 -1.5rem;
+  border: 1.5px solid var(--text);
+  content: "";
+  vertical-align: -0.1rem;
+}
+
+.prompt-block,
+.mock {
+  margin: var(--space-2) 0;
+}
+
+.prompt-block {
+  --size-prompt: 1rem;
+}
+
+.mock {
+  box-shadow: none;
+}
+
+table {
+  width: 100%;
+  margin: var(--space-2) 0;
+  border-collapse: collapse;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+th,
+td {
+  padding: var(--space-1) 12px;
+  border: 1px solid var(--text-muted);
+  overflow-wrap: break-word;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Blank cells need room for handwriting. */
+td:empty {
+  height: 2.6rem;
+}
+
+.answer-column {
+  width: 45%;
+}
+
+thead th {
+  background: var(--surface-alt);
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+@media print {
+  @page {
+    margin: 0.7in;
+  }
+
+  :root {
+    --text: #000000;
+    --primary: #000000;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  nav {
+    display: none;
+  }
+
+  /* Without this, the right edge of a table is cut off. */
+  main {
+    padding-right: 1px;
+  }
+
+  h1 {
+    font-size: 22pt;
+  }
+
+  h2 {
+    margin-top: 1.1rem;
+    font-size: 14pt;
+  }
+
+  .prompt-block,
+  thead th {
+    background: var(--surface);
+  }
+
+  .prompt-block {
+    --size-prompt: 10pt;
+  }
+
+  .prompt-block,
+  .mock {
+    margin: var(--space-1) 0;
+    padding: var(--space-1) 12px;
+  }
+
+  .prompt-head {
+    min-height: 0;
+    margin-bottom: 2px;
+  }
+
+  .mock p {
+    margin: 0 0 4px;
+  }
+}

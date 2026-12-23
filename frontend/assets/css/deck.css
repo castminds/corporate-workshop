@@ -1,0 +1,441 @@
+/* Slide layout only. Colors, type, and components are in theme.css.
+   Slides are 1280 by 720, and Reveal.js scales them to fit the screen. */
+main {
+  height: 100%;
+}
+
+.reveal {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  line-height: var(--leading-body);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  height: 720px;
+  padding: 0;
+  transition-duration: 200ms !important;
+}
+
+.slide-body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  padding: 44px 72px 20px;
+  background: var(--bg);
+  container-type: inline-size;
+}
+
+.slide-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  font-size: var(--size-body);
+}
+
+.slide-main > .callout {
+  margin-top: var(--space-5);
+}
+
+/* Text */
+.reveal h1,
+.reveal h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--size-title);
+}
+
+.reveal h3 {
+  margin: 0;
+  font-size: var(--size-body);
+}
+
+.reveal dt,
+.reveal th,
+.reveal strong {
+  font-weight: 600;
+}
+
+.reveal p,
+.reveal dd,
+.reveal li {
+  max-width: var(--line-length);
+}
+
+.reveal .figure {
+  margin: 0;
+}
+
+.slide-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  padding-right: 88px;
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+}
+
+.slide-footer a,
+.page-number {
+  margin-left: var(--space-2);
+}
+
+/* Cover, module openers, and the appendix divider */
+.slide-cover .slide-body,
+.slide-goal .slide-body,
+.slide-divider .slide-body {
+  background: var(--divider-bg);
+  color: var(--divider-text);
+}
+
+.slide-cover .slide-main,
+.slide-goal .slide-main,
+.slide-divider .slide-main {
+  justify-content: center;
+}
+
+.slide-cover h1,
+.slide-goal h2,
+.slide-divider h2 {
+  color: var(--divider-text);
+  font-size: var(--size-divider);
+}
+
+.reveal .slide-cover h1 {
+  max-width: 800px;
+  font-size: 6rem;
+}
+
+.slide-cover .lead,
+.slide-divider .lead {
+  font-size: var(--size-subhead);
+}
+
+.author,
+.eyebrow,
+.slide-goal dt {
+  color: var(--divider-muted);
+}
+
+.slide-cover .slide-footer,
+.slide-goal .slide-footer,
+.slide-divider .slide-footer {
+  color: var(--divider-muted);
+}
+
+.author {
+  margin-top: var(--space-6);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.slide-goal dl > div {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-4);
+}
+
+.slide-goal dl > div + div {
+  margin-top: var(--space-3);
+}
+
+.reveal .slide-goal dt {
+  font-weight: 400;
+}
+
+/* Rows of ideas */
+.rows > .row {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: var(--space-4);
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.rows > .row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.with-aside {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.with-aside .rows > .row {
+  display: block;
+  padding: 10px 0;
+}
+
+.with-aside .callout {
+  font-size: 1.25rem;
+}
+
+.with-aside .callout dl {
+  margin: var(--space-1) 0;
+}
+
+.with-diagram {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.with-diagram .rows > .row {
+  grid-template-columns: 196px 1fr;
+  gap: var(--space-2);
+  padding: 9px 0;
+}
+
+.with-notes {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.with-notes dl > .row + .row {
+  margin-top: var(--space-3);
+}
+
+.with-notes dd {
+  color: var(--text-muted);
+}
+
+.compare .card p {
+  margin-top: var(--space-2);
+}
+
+.messages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  font-size: 1.5rem;
+}
+
+/* Three buckets */
+.buckets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.bucket {
+  margin-bottom: var(--space-2);
+  color: var(--tone);
+}
+
+/* Tables */
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.35;
+}
+
+.reveal th,
+.reveal td {
+  padding: 12px var(--space-3) 12px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.reveal thead th {
+  padding-top: 0;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+.slide-mistakes tbody th {
+  width: 46%;
+}
+
+/* Numbered steps */
+.steps {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--space-3);
+  margin: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  color: var(--primary);
+  content: counter(step);
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.reveal .steps h3 {
+  margin-bottom: var(--space-1);
+}
+
+/* Likelihood chart */
+.bars-slide {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--space-8);
+}
+
+.sample-sentence {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bars-slide figcaption {
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+.bars > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.reveal .bars dt {
+  font-weight: 400;
+}
+
+.bars dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bars dd::before {
+  width: calc(var(--share) * 1.8%);
+  height: 40px;
+  border-radius: 4px;
+  background: var(--primary);
+  content: "";
+}
+
+/* Exercise and mistakes */
+.slide-exercise .slide-body {
+  background: var(--accent-tint);
+}
+
+.slide-mistakes .slide-body {
+  background: var(--surface-alt);
+}
+
+.exercise-body {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.exercise-body .callout {
+  background: var(--surface);
+}
+
+.exercise-body ol {
+  margin: var(--space-1) 0 0;
+  padding-left: 1.3em;
+}
+
+.exercise-body li + li,
+.exercise-body dl > div + div {
+  margin-top: var(--space-2);
+}
+
+/* Steps that appear one at a time */
+.reveal .slides .fragment.rise {
+  transform: translateY(8px);
+  transition: opacity var(--motion), transform var(--motion);
+}
+
+.reveal .slides .fragment.rise.visible {
+  transform: none;
+}
+
+/* Presenter controls */
+.reveal .progress {
+  top: 0;
+  bottom: auto;
+  color: var(--accent);
+}
+
+.reveal .controls {
+  right: 8px;
+  bottom: 8px;
+  color: var(--primary);
+  font-size: 8px;
+}
+
+.deck-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+}
+
+.on-divider .controls {
+  color: var(--divider-text);
+}
+
+.slide-cover :focus-visible,
+.slide-goal :focus-visible {
+  outline-color: var(--divider-focus);
+}
+
+/* Reveal.js removes the focus ring from its arrows, so this restores it. */
+.reveal .controls button:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px;
+}
+
+.on-divider .controls button:focus-visible {
+  outline-color: var(--divider-focus) !important;
+}
+
+/* Printing with ?print-pdf in the address */
+.reveal-print .deck-toggle,
+.reveal-print .copy-button {
+  display: none;
+}
+
+.reveal-print .slides .fragment.rise {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+@media print {
+  @page {
+    size: landscape;
+  }
+
+  .deck-toggle,
+  .reveal .controls,
+  .reveal .progress {
+    display: none !important;
+  }
+
+  .slide-body {
+    break-inside: avoid;
+  }
+}

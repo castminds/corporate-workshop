@@ -1,0 +1,106 @@
+/* Layout for the design system page only. */
+.theme-sample {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.theme-sample > h2 {
+  margin-bottom: var(--space-4);
+}
+
+.sample {
+  margin-top: var(--space-6);
+}
+
+.sample > h3 {
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+}
+
+.swatches,
+.callout-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-2);
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+}
+
+.swatch-color {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius);
+}
+
+.swatch code {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.type-samples > * + * {
+  margin-top: var(--space-2);
+}
+
+.type-title {
+  font-size: var(--size-title);
+}
+
+.type-divider {
+  font-size: var(--size-divider);
+}
+
+.type-title,
+.type-divider {
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.type-subhead {
+  font-size: var(--size-subhead);
+  font-weight: 600;
+}
+
+.type-body {
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+}
+
+.type-prompt {
+  font-family: var(--font-mono);
+  font-size: var(--size-prompt);
+}
+
+.type-caption {
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+}
+
+.controls-sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.focus-sample {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.figure {
+  margin: 0 0 var(--space-4);
+}
+
+.bucket {
+  color: var(--primary);
+}

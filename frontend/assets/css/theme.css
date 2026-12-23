@@ -1,0 +1,471 @@
+/* CAST Minds theme. To re-skin the site for a client, edit this file only.
+   After any color change, run: python3 scripts/check-contrast.py */
+
+/* Fonts. All are self-hosted under the SIL Open Font License. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Light theme */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-alt: #f1eee7;
+  --text: #14181f;
+  --text-muted: #4a5160;
+  --primary: #2b2f77;
+  --accent: #0f766e;
+  --warn: #b15009;
+  --danger: #b42318;
+  --success: #166534;
+  --border: #d9d4c7;
+  --focus: #1d4ed8;
+
+  /* Filled areas: buttons, the cover, and module openers */
+  --on-primary: #ffffff;
+  --divider-bg: #2b2f77;
+  --divider-text: #ffffff;
+  --divider-muted: #d5d8f2;
+  --divider-focus: #ffffff;
+}
+
+/* Dark theme. Printing always uses the light theme. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1220;
+    --surface: #181c30;
+    --surface-alt: #20253d;
+    --text: #f3f4f8;
+    --text-muted: #b4b9cc;
+    --primary: #a5b4fc;
+    --accent: #5eead4;
+    --warn: #fbbf24;
+    --danger: #fca5a5;
+    --success: #86efac;
+    --border: #343a5a;
+    --focus: #93c5fd;
+    --on-primary: #0f1220;
+    --divider-bg: #20253d;
+    --divider-text: #f3f4f8;
+    --divider-muted: #b4b9cc;
+    --divider-focus: #93c5fd;
+  }
+}
+
+/* Tints follow the colors above, so they never need editing. */
+:root,
+[data-theme] {
+  --primary-tint: color-mix(in srgb, var(--primary) 7%, var(--surface));
+  --accent-tint: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  --warn-tint: color-mix(in srgb, var(--warn) 7%, var(--surface));
+  --danger-tint: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  --success-tint: color-mix(in srgb, var(--success) 7%, var(--surface));
+}
+
+/* Type, spacing, and shape */
+:root {
+  --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* The cqi unit follows the slide width, so text scales with the slide. */
+  --size-title: clamp(2.75rem, 4.4cqi, 3.5rem);
+  --size-divider: 4rem;
+  --size-subhead: 1.75rem;
+  --size-body: clamp(1.5rem, 2.3cqi, 1.75rem);
+  --size-prompt: clamp(1.25rem, 1.9cqi, 1.4rem);
+  --size-caption: 1.125rem;
+  --leading-title: 1.1;
+  --leading-body: 1.45;
+  --leading-prompt: 1.5;
+  --tracking-title: -0.01em;
+  --line-length: 60ch;
+  --content-width: 1100px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  --radius: 12px;
+  --shadow: 0 2px 12px rgb(20 24 31 / 10%);
+  --motion: 200ms ease-out;
+}
+
+/* Base elements */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2 {
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Icons and line illustrations */
+.icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.2em;
+}
+
+.icon,
+.diagram {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--primary);
+}
+
+.diagram .shape {
+  fill: var(--surface);
+}
+
+.diagram .shape-accent {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+}
+
+.diagram .shape-quiet {
+  fill: var(--surface-alt);
+  stroke: var(--text-muted);
+}
+
+.diagram text {
+  fill: var(--text);
+  stroke: none;
+  font-family: var(--font-body);
+  font-size: 24px;
+}
+
+.diagram .title {
+  font-weight: 600;
+}
+
+.diagram .small {
+  font-size: 22px;
+}
+
+/* Buttons */
+.button,
+.copy-button,
+.theme-toggle {
+  display: inline-block;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.7em 1.2em;
+  text-decoration: none;
+}
+
+.copy-button,
+.theme-toggle {
+  background: var(--surface);
+  color: var(--primary);
+  padding: 0.35em 0.8em;
+}
+
+.button:hover,
+.copy-button:hover,
+.theme-toggle:hover {
+  text-decoration: underline;
+}
+
+/* Cards */
+.card {
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+
+/* Callouts. The type sets one color, and the icon and label carry the
+   meaning without it. */
+.callout {
+  --tone: var(--primary);
+  --tone-tint: var(--primary-tint);
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--tone);
+  border-radius: var(--radius);
+  background: var(--tone-tint);
+  break-inside: avoid;
+  color: var(--text);
+  padding: var(--space-2) var(--space-3);
+}
+
+.callout-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 4px;
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.callout p:last-child {
+  margin: 0;
+}
+
+.callout-exercise,
+.callout-example {
+  --tone: var(--accent);
+  --tone-tint: var(--accent-tint);
+}
+
+.callout-verify,
+.callout-caution {
+  --tone: var(--warn);
+  --tone-tint: var(--warn-tint);
+}
+
+.callout-never {
+  --tone: var(--danger);
+  --tone-tint: var(--danger-tint);
+}
+
+.callout-tip,
+.callout-success {
+  --tone: var(--success);
+  --tone-tint: var(--success-tint);
+}
+
+/* Prompt blocks */
+.prompt-block {
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  break-inside: avoid;
+  color: var(--text);
+  padding: var(--space-2) var(--space-3);
+}
+
+.prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 40px;
+  margin-bottom: var(--space-1);
+}
+
+.prompt-head h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.prompt-text {
+  font-family: var(--font-mono);
+  font-size: var(--size-prompt);
+  line-height: var(--leading-prompt);
+}
+
+.prompt-text p {
+  margin: 0;
+}
+
+.prompt-text p + p {
+  margin-top: var(--space-1);
+}
+
+.prompt-text strong {
+  font-weight: 500;
+}
+
+/* Two-column comparison */
+.compare {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.compare .is-weak h3 {
+  color: var(--text-muted);
+}
+
+.compare .is-strong {
+  border: 2px solid var(--success);
+}
+
+.compare .is-strong h3 {
+  color: var(--success);
+}
+
+/* Generic message and calendar examples */
+.mock {
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  break-inside: avoid;
+  box-shadow: var(--shadow);
+  padding: var(--space-2) var(--space-3);
+}
+
+.mock-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+  color: var(--accent);
+  font-size: var(--size-caption);
+  font-weight: 600;
+}
+
+.mock dl {
+  margin: 0 0 var(--space-1);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-1);
+}
+
+.mock dl > div {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.mock dt {
+  color: var(--text-muted);
+}
+
+.mock dd {
+  margin: 0;
+}
+
+.mock > p:last-child {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .theme-toggle,
+  .copy-button {
+    display: none;
+  }
+
+  .mock {
+    box-shadow: none;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
