@@ -16,7 +16,7 @@ const screenColors = {
     cover: 'var(--divider-bg)',
     goal: 'var(--divider-bg)',
     divider: 'var(--divider-bg)',
-    exercise: 'var(--accent-tint)',
+    exercise: 'var(--practice-bg)',
     mistakes: 'var(--surface-alt)',
 };
 
@@ -37,6 +37,14 @@ function renderNotes({ minutes, notes, diagram }) {
         </aside>`;
 }
 
+function renderFooter(label) {
+    return `
+        <footer class="slide-footer">
+            <p>${label}</p>
+            <p>CAST Minds <span class="page-number"></span></p>
+        </footer>`;
+}
+
 /** Wrap slide content in a section that Reveal.js can display. */
 function renderSection(slide, options, content) {
     const { kind, tier = 'core', label = '', id = '' } = options;
@@ -51,10 +59,7 @@ function renderSection(slide, options, content) {
             data-timing="${slide.minutes * 60}">
             <div class="slide-body">
                 <div class="slide-main">${content}</div>
-                <footer class="slide-footer">
-                    <p>${label}</p>
-                    <p>CAST Minds <span class="page-number"></span></p>
-                </footer>
+                ${kind === 'cover' ? '' : renderFooter(label)}
             </div>
             ${renderNotes(slide)}
         </section>`;
@@ -161,8 +166,7 @@ export function renderAppendix(divider, modules) {
 export function renderCover(cover) {
     return renderSection(cover, { kind: 'cover', id: 'start' }, `
         <h1>${cover.title}</h1>
-        <p class="lead">${cover.subtitle}</p>
-        <p class="author">${cover.author}</p>`);
+        <p class="lead">${cover.subtitle}</p>`);
 }
 
 /** Render a core slide that sits outside the modules. */

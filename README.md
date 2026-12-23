@@ -123,11 +123,11 @@ python3 scripts/check-contrast.py
 The script reads `theme.css` and tests every text, control, and background pairing in both themes. Normal text needs 4.5:1, and focus rings need 3:1. It exits with an error if any pairing fails. Current output:
 
 ```text
-Light: 52 of 52 pairs pass. Lowest text contrast is 4.51:1, --warn on --surface-alt.
-Dark: 52 of 52 pairs pass. Lowest text contrast is 7.21:1, --primary on --success-tint.
+Light: 59 of 59 pairs pass. Lowest text contrast is 4.76:1, --accent on --accent-tint.
+Dark: 59 of 59 pairs pass. Lowest text contrast is 4.72:1, --text-muted on --highlight-tint.
 ```
 
-One color changed to pass. In the light theme, `--warn` was `#B45309`, which reached 4.33:1 on `--surface-alt`. It is now `#B15009`, the nearest value that passes on every surface.
+Bright yellow, green, and gold are used only as fills. Text on them is black, and green or gold labels use a darker shade.
 
 ## Project structure
 
@@ -139,7 +139,7 @@ frontend/               Everything Netlify publishes
   assets/
     css/theme.css       All colors, type, and components
     css/                Layout for each kind of page
-    fonts/              Three font families with their licenses
+    fonts/              The Inter font and its license
     images/             Favicon and link preview image
   downloads/            PDF of the slides
   handouts/             Nine handouts, each in Markdown and HTML
@@ -164,7 +164,7 @@ SOURCES.md              Sources, and claims that still need one
 - **Everything published is in `frontend`.** That includes the handouts and Reveal.js, so the guides and scripts stay out of the public site.
 - **Mistakes are in the appendix.** This protects practice time in 90 minutes. Each exercise slide links to them.
 - **One theme file.** Slides, handouts, and the home page share `theme.css`. Files served to visitors sit in `frontend/assets`, because Netlify publishes only `frontend`.
-- **Teal means practice.** Indigo opens a module, and a darker ivory marks common mistakes. Each slide also says what it is in words.
+- **Yellow means practice.** Black opens a module, and gray marks common mistakes. Each slide also says what it is in words.
 - **Short fades only.** They turn off for people who prefer reduced motion, and every step then shows at once.
 - **No typing effect.** The design brief allowed one. Showing prompts in steps already does that job with less movement.
 
@@ -185,6 +185,6 @@ SOURCES.md              Sources, and claims that still need one
 | Code: HTML structure, CSS, JavaScript, and Python | MIT, in [LICENSE](LICENSE) |
 | Content: slide text, speaker notes, handouts, and guides | CC BY 4.0, in [LICENSE-CONTENT](LICENSE-CONTENT) |
 | Reveal.js | MIT, in `frontend/vendor/reveal/LICENSE` |
-| Source Serif 4, Inter, and JetBrains Mono | SIL Open Font License, in `frontend/assets/fonts/` |
+| Inter font | SIL Open Font License, in `frontend/assets/fonts/` |
 
 The split lets others reuse the code freely, and reuse the teaching material with credit to the author. Slide text sits inside JavaScript files. The wording there is content, and the code around it is MIT.

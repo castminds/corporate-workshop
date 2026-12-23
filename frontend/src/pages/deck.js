@@ -23,9 +23,12 @@ document.querySelector('.slides').innerHTML = [
     renderAppendix(appendix, modules),
 ].join('');
 
-// Number the slides in reading order.
-document.querySelectorAll('.page-number').forEach((number, index) => {
-    number.textContent = index + 1;
+// Number the slides in reading order. The cover counts but shows no number.
+document.querySelectorAll('.slide-body').forEach((slide, index) => {
+    const number = slide.querySelector('.page-number');
+    if (number) {
+        number.textContent = index + 1;
+    }
 });
 
 const deck = new Reveal({

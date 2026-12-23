@@ -13,17 +13,19 @@ import { setUpThemeToggle } from '../components/themeToggle.js';
 
 const tokens = [
     'bg', 'surface', 'surface-alt', 'text', 'text-muted', 'primary',
-    'accent', 'warn', 'danger', 'success', 'border', 'focus', 'on-primary',
-    'divider-bg', 'divider-text', 'divider-muted', 'divider-focus',
-    'primary-tint', 'accent-tint', 'warn-tint', 'danger-tint', 'success-tint',
+    'accent', 'warn', 'danger', 'success', 'border', 'focus',
+    'highlight', 'on-highlight', 'pop', 'gold', 'practice-bg', 'on-primary',
+    'divider-bg', 'divider-text', 'divider-muted', 'divider-accent',
+    'divider-focus', 'accent-tint', 'warn-tint', 'danger-tint',
+    'success-tint', 'highlight-tint',
 ];
 
 const typeStyles = [
-    ['type-divider', 'Section divider, 4rem serif 700'],
-    ['type-title', 'Slide title, serif 700'],
+    ['type-divider', 'Section divider, 4rem Inter 600'],
+    ['type-title', 'Slide title, Inter 600'],
     ['type-subhead', 'Subhead, 1.75rem Inter 600'],
     ['type-body', 'Body text, at least 1.5rem Inter 400'],
-    ['type-prompt', 'Prompt text, JetBrains Mono'],
+    ['type-prompt', 'Prompt text, Inter 400'],
     ['type-caption', 'Caption, 1.125rem, the smallest size on a slide'],
 ];
 

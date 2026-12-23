@@ -4,7 +4,6 @@ export const cover = {
         A practical workshop on using AI tools well, working more
         efficiently, and living more intentionally.
     `,
-    author: 'Carli Cast, CAST Minds',
     minutes: 1,
     notes: {
         say: `

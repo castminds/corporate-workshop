@@ -116,20 +116,15 @@ main {
   font-size: var(--size-subhead);
 }
 
-.author,
+.slide-cover h1,
 .eyebrow,
 .slide-goal dt {
-  color: var(--divider-muted);
+  color: var(--divider-accent);
 }
 
-.slide-cover .slide-footer,
 .slide-goal .slide-footer,
 .slide-divider .slide-footer {
   color: var(--divider-muted);
-}
-
-.author {
-  margin-top: var(--space-6);
 }
 
 .eyebrow {
@@ -276,12 +271,17 @@ main {
 }
 
 .steps li::before {
-  color: var(--primary);
+  display: grid;
+  width: 60px;
+  height: 60px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--highlight);
+  color: var(--on-highlight);
   content: counter(step);
-  font-family: var(--font-heading);
-  font-size: 3.5rem;
+  font-size: 2rem;
   font-weight: 600;
-  line-height: 1.1;
+  place-items: center;
 }
 
 .reveal .steps h3 {
@@ -328,13 +328,13 @@ main {
   width: calc(var(--share) * 1.8%);
   height: 40px;
   border-radius: 4px;
-  background: var(--primary);
+  background: var(--pop);
   content: "";
 }
 
 /* Exercise and mistakes */
 .slide-exercise .slide-body {
-  background: var(--accent-tint);
+  background: var(--practice-bg);
 }
 
 .slide-mistakes .slide-body {
@@ -349,6 +349,7 @@ main {
 }
 
 .exercise-body .callout {
+  border: 0;
   background: var(--surface);
 }
 
@@ -376,13 +377,19 @@ main {
 .reveal .progress {
   top: 0;
   bottom: auto;
-  color: var(--accent);
+  color: var(--pop);
+}
+
+/* The second selector outranks the color Reveal.js picks when the deck loads,
+   which is wrong after the theme changes. */
+.reveal .controls,
+.reveal[class*="-background"] .controls {
+  color: var(--primary);
 }
 
 .reveal .controls {
   right: 8px;
   bottom: 8px;
-  color: var(--primary);
   font-size: 8px;
 }
 
@@ -393,7 +400,7 @@ main {
   z-index: 20;
 }
 
-.on-divider .controls {
+.on-divider .reveal[class] .controls {
   color: var(--divider-text);
 }
 

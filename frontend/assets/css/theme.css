@@ -1,21 +1,7 @@
 /* CAST Minds theme. To re-skin the site for a client, edit this file only.
    After any color change, run: python3 scripts/check-contrast.py */
 
-/* Fonts. All are self-hosted under the SIL Open Font License. */
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("../fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
+/* Inter is self-hosted under the SIL Open Font License. */
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
@@ -37,96 +23,89 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
-/* Light theme */
+/* Light theme. Highlight, pop, and gold are fills, so they never hold text
+   in their own color. The other colors are dark enough to read as text. */
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #faf8f4;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #f1eee7;
-  --text: #14181f;
-  --text-muted: #4a5160;
-  --primary: #2b2f77;
-  --accent: #0f766e;
-  --warn: #b15009;
+  --surface-alt: #f3f3f0;
+  --text: #161616;
+  --text-muted: #4a4a4a;
+  --primary: #161616;
+  --accent: #0b7a3b;
+  --warn: #7a5200;
   --danger: #b42318;
-  --success: #166534;
-  --border: #d9d4c7;
-  --focus: #1d4ed8;
+  --success: #0b7a3b;
+  --border: #d6d6d3;
+  --focus: #161616;
+
+  /* Bright fills */
+  --highlight: #ffd83d;
+  --on-highlight: #161616;
+  --pop: #14a44d;
+  --gold: #f2a900;
+  --practice-bg: #ffd83d;
 
   /* Filled areas: buttons, the cover, and module openers */
   --on-primary: #ffffff;
-  --divider-bg: #2b2f77;
+  --divider-bg: #161616;
   --divider-text: #ffffff;
-  --divider-muted: #d5d8f2;
-  --divider-focus: #ffffff;
+  --divider-muted: #c9c9c4;
+  --divider-accent: #ffd83d;
+  --divider-focus: #ffd83d;
 }
 
 /* Dark theme. Printing always uses the light theme. */
 @media screen {
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0f1220;
-    --surface: #181c30;
-    --surface-alt: #20253d;
-    --text: #f3f4f8;
-    --text-muted: #b4b9cc;
-    --primary: #a5b4fc;
-    --accent: #5eead4;
-    --warn: #fbbf24;
-    --danger: #fca5a5;
-    --success: #86efac;
-    --border: #343a5a;
-    --focus: #93c5fd;
-    --on-primary: #0f1220;
-    --divider-bg: #20253d;
-    --divider-text: #f3f4f8;
-    --divider-muted: #b4b9cc;
-    --divider-focus: #93c5fd;
+    --bg: #161616;
+    --surface: #212121;
+    --surface-alt: #2b2b2b;
+    --text: #f5f5f2;
+    --text-muted: #c2c2bd;
+    --primary: #ffffff;
+    --accent: #5fdc8f;
+    --warn: #ffc83d;
+    --danger: #ff9d91;
+    --success: #5fdc8f;
+    --border: #454545;
+    --focus: #ffd83d;
+    --pop: #2fc46b;
+    --practice-bg: #3a3000;
+    --on-primary: #161616;
+    --divider-bg: #000000;
   }
 }
 
 /* Tints follow the colors above, so they never need editing. */
 :root,
 [data-theme] {
-  --primary-tint: color-mix(in srgb, var(--primary) 7%, var(--surface));
-  --accent-tint: color-mix(in srgb, var(--accent) 7%, var(--surface));
-  --warn-tint: color-mix(in srgb, var(--warn) 7%, var(--surface));
-  --danger-tint: color-mix(in srgb, var(--danger) 7%, var(--surface));
-  --success-tint: color-mix(in srgb, var(--success) 7%, var(--surface));
+  --accent-tint: color-mix(in srgb, var(--pop) 12%, var(--surface));
+  --warn-tint: color-mix(in srgb, var(--gold) 14%, var(--surface));
+  --danger-tint: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  --success-tint: color-mix(in srgb, var(--pop) 12%, var(--surface));
+  --highlight-tint: color-mix(in srgb, var(--highlight) 24%, var(--surface));
 }
 
 /* Type, spacing, and shape */
 :root {
-  --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-heading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* The cqi unit follows the slide width, so text scales with the slide. */
   --size-title: clamp(2.75rem, 4.4cqi, 3.5rem);
   --size-divider: 4rem;
   --size-subhead: 1.75rem;
   --size-body: clamp(1.5rem, 2.3cqi, 1.75rem);
-  --size-prompt: clamp(1.25rem, 1.9cqi, 1.4rem);
+  --size-prompt: clamp(1.25rem, 2cqi, 1.5rem);
   --size-caption: 1.125rem;
   --leading-title: 1.1;
   --leading-body: 1.45;
   --leading-prompt: 1.5;
-  --tracking-title: -0.01em;
+  --tracking-title: -0.03em;
   --line-length: 60ch;
   --content-width: 1100px;
 
@@ -139,7 +118,7 @@
   --space-8: 64px;
 
   --radius: 12px;
-  --shadow: 0 2px 12px rgb(20 24 31 / 10%);
+  --shadow: 0 2px 12px rgb(22 22 22 / 10%);
   --motion: 200ms ease-out;
 }
 
@@ -155,7 +134,7 @@ h1,
 h2 {
   color: var(--primary);
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-title);
   text-wrap: balance;
@@ -221,7 +200,7 @@ a:hover {
 
 .diagram .shape-accent {
   fill: var(--accent-tint);
-  stroke: var(--accent);
+  stroke: var(--pop);
 }
 
 .diagram .shape-quiet {
@@ -284,14 +263,15 @@ a:hover {
   padding: var(--space-3);
 }
 
-/* Callouts. The type sets one color, and the icon and label carry the
-   meaning without it. */
+/* Callouts. Tone colors the label, edge colors the bar, and the icon and label
+   carry the meaning without either. */
 .callout {
-  --tone: var(--primary);
-  --tone-tint: var(--primary-tint);
+  --tone: var(--text);
+  --tone-edge: var(--text);
+  --tone-tint: var(--surface-alt);
   box-sizing: border-box;
   border: 1px solid var(--border);
-  border-left: 6px solid var(--tone);
+  border-left: 8px solid var(--tone-edge);
   border-radius: var(--radius);
   background: var(--tone-tint);
   break-inside: avoid;
@@ -312,26 +292,33 @@ a:hover {
   margin: 0;
 }
 
-.callout-exercise,
+.callout-exercise {
+  --tone-edge: var(--highlight);
+  --tone-tint: var(--highlight-tint);
+}
+
 .callout-example {
   --tone: var(--accent);
+  --tone-edge: var(--pop);
   --tone-tint: var(--accent-tint);
 }
 
-.callout-verify,
 .callout-caution {
   --tone: var(--warn);
+  --tone-edge: var(--gold);
   --tone-tint: var(--warn-tint);
 }
 
 .callout-never {
   --tone: var(--danger);
+  --tone-edge: var(--danger);
   --tone-tint: var(--danger-tint);
 }
 
 .callout-tip,
 .callout-success {
   --tone: var(--success);
+  --tone-edge: var(--pop);
   --tone-tint: var(--success-tint);
 }
 
@@ -363,7 +350,6 @@ a:hover {
 }
 
 .prompt-text {
-  font-family: var(--font-mono);
   font-size: var(--size-prompt);
   line-height: var(--leading-prompt);
 }
@@ -377,7 +363,7 @@ a:hover {
 }
 
 .prompt-text strong {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Two-column comparison */
@@ -393,7 +379,7 @@ a:hover {
 }
 
 .compare .is-strong {
-  border: 2px solid var(--success);
+  border: 3px solid var(--pop);
 }
 
 .compare .is-strong h3 {

@@ -17,9 +17,10 @@ CONTROL_MINIMUM = 3.0
 
 SURFACES = ["bg", "surface", "surface-alt"]
 TINTS = [
-    "primary-tint", "accent-tint", "warn-tint", "danger-tint", "success-tint",
+    "accent-tint", "warn-tint", "danger-tint", "success-tint",
+    "highlight-tint", "practice-bg",
 ]
-TONES = ["primary", "accent", "warn", "danger", "success"]
+TONES = ["accent", "warn", "danger", "success"]
 
 
 def list_pairs():
@@ -31,14 +32,17 @@ def list_pairs():
     ]
     pairs += [
         (tone, surface, TEXT_MINIMUM)
-        for tone in TONES[1:] for surface in SURFACES
+        for tone in TONES for surface in SURFACES
     ]
-    pairs += [(tone, f"{tone}-tint", TEXT_MINIMUM) for tone in TONES[1:]]
+    pairs += [(tone, f"{tone}-tint", TEXT_MINIMUM) for tone in TONES]
     pairs += [
         ("on-primary", "primary", TEXT_MINIMUM),
+        ("on-highlight", "highlight", TEXT_MINIMUM),
         ("divider-text", "divider-bg", TEXT_MINIMUM),
+        ("divider-accent", "divider-bg", TEXT_MINIMUM),
         ("divider-muted", "divider-bg", TEXT_MINIMUM),
         ("divider-focus", "divider-bg", CONTROL_MINIMUM),
+        ("pop", "bg", CONTROL_MINIMUM),
     ]
     pairs += [
         ("focus", background, CONTROL_MINIMUM)

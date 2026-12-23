@@ -4,7 +4,7 @@ To see the whole system in both themes, open `frontend/design-system.html`.
 
 ## Intent
 
-The audience may be anxious about AI, so the design is calm and familiar. It looks more like a well-made book than a technology product. A serif heading adds warmth, a warm ivory background is easier to look at than pure white, and color appears only where it has a job.
+The design is bright and direct, and still suits a corporate room. Black text on white keeps every slide easy to read. Yellow and green add energy, and each one appears only where it has a job. One sans-serif font keeps the pages plain and modern.
 
 ## What each color does
 
@@ -13,13 +13,18 @@ The audience may be anxious about AI, so the design is calm and familiar. It loo
 | `--bg`, `--surface`, `--surface-alt` | Page, cards, and prompt blocks |
 | `--text`, `--text-muted` | Main and secondary text |
 | `--primary` | Headings, links, and buttons |
-| `--accent` | Exercises and examples |
-| `--warn` | Things to verify or be careful with |
+| `--highlight`, `--practice-bg` | Yellow fills for exercises, step numbers, and the top of the home page |
+| `--pop` | Bright green fills for charts, strong examples, and progress |
+| `--gold` | The bar on caution callouts |
+| `--accent` | Green text for examples |
+| `--warn` | Text for things to be careful with |
 | `--danger` | Information that must never be entered |
 | `--success` | Strong prompts and tips |
 | `--border`, `--focus` | Edges, and the ring around the selected control |
 | `--on-primary` | Text on buttons |
-| `--divider-*` | The cover, module openers, and appendix divider |
+| `--divider-*` | The cover, module openers, and appendix divider, in black with yellow |
+
+`--highlight`, `--pop`, and `--gold` are fills only. They are too bright to read as text on white.
 
 Color never carries meaning alone. Every callout also has a label and its own icon shape.
 
@@ -27,9 +32,8 @@ Color never carries meaning alone. Every callout also has a label and its own ic
 
 | Use | Font |
 | --- | --- |
-| Headings | Source Serif 4 |
-| Body and controls | Inter |
-| Prompts | JetBrains Mono |
+| Headings | Inter, semibold |
+| Body, controls, and prompts | Inter |
 
 Slide titles are at least 44px, body text at least 24px, and captions at least 18px. Prompts and tool sidebars are at least 20px.
 
