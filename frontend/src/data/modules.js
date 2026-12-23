@@ -2,6 +2,7 @@ import { foundations } from './modules/foundations.js';
 import { personalization } from './modules/personalization.js';
 import { prompts } from './modules/prompts.js';
 import { verification } from './modules/verification.js';
+import { delegation } from './modules/delegation.js';
 
 // The deck and the website show the modules in this order.
 export const modules = [
@@ -9,4 +10,5 @@ export const modules = [
     personalization,
     prompts,
     verification,
+    delegation,
 ];
