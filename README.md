@@ -4,7 +4,7 @@ A workshop that teaches non-technical employees to use AI assistants in daily wo
 
 Created by Carli Cast, CAST Minds.
 
-![Six slides from the deck: the cover, a module opener, a data-sorting slide, an exercise, a prompt comparison, and the 30-day plan](docs/slides.png)
+![Six slides from the deck: the cover, a data-sorting slide, the six parts of a prompt, a prompt comparison, an exercise, and the verification loop in the dark theme](docs/slides.png)
 
 ## At a glance
 
@@ -12,10 +12,10 @@ Created by Carli Cast, CAST Minds.
 | --- | --- |
 | **Audience** | Employees in any role, with no technical background |
 | **Length** | 90 minutes with the core slides, or a half day with the appendix |
-| **Slides** | 54: 35 core and 19 in the appendix |
+| **Slides** | 55: 36 core and 19 in the appendix |
 | **Practice** | 47 of the 90 minutes, across nine exercises that also work on paper |
 | **Works with** | Any approved assistant. Sidebars mention Microsoft Copilot, Google Gemini, and ChatGPT |
-| **Privacy** | No accounts, cookies, analytics, or stored answers |
+| **Privacy** | No accounts, cookies, analytics, or stored answers. The browser saves only the light or dark choice |
 
 ## Learning outcomes
 
@@ -40,18 +40,18 @@ After the workshop, people can:
 | 2. Personalization | 3 | 2 | 5 | 8 |
 | 3. Prompts | 4 | 2 | 6 | 12 |
 | 4. Verifying output | 3 | 2 | 5 | 10 |
-| 5. Email and calendar | 5 | 2 | 7 | 14 |
+| 5. Email and calendar | 6 | 2 | 8 | 14 |
 | 6. Your day and week | 3 | 2 | 5 | 6 |
 | 7. Meetings | 3 | 2 | 5 | 6 |
 | 8. Tips and failure modes | 3 | 2 | 5 | 5 |
 | 9. Your 30-day plan | 3 | 2 | 5 | 7 |
 | Recap | 1 | 0 | 1 | 5 |
 | Appendix divider | 0 | 1 | 1 | 0 |
-| **Total** | **35** | **19** | **54** | **90** |
+| **Total** | **36** | **19** | **55** | **90** |
 
-Each module has an opener with its objective and problem, one to three teaching slides, and an exercise. Its appendix holds one deeper slide and the common mistakes. Every slide has a `data-tier` of `core` or `appendix`.
+Each module has an opener with its objective and problem, one to four teaching slides, and an exercise. Its appendix holds one deeper slide and the common mistakes. Every slide has a `data-tier` of `core` or `appendix`.
 
-After you add or remove a slide, run `node tools/count_slides.mjs` (Node 22 or later) and paste the result here.
+After you add or remove a slide, run `node scripts/count_slides.mjs` (Node 22 or later) and paste the result here.
 
 ## Run it locally
 
@@ -67,6 +67,7 @@ Open [localhost:8080](http://localhost:8080). The pages use JavaScript modules, 
 | Esc or O | Overview |
 | S | Speaker notes with timing |
 | F | Full screen |
+| T | Light or dark theme |
 
 ## Print to PDF
 
@@ -90,11 +91,13 @@ Links to handouts will point to the address you printed from, so print from the 
 
 | Change | Where |
 | --- | --- |
-| Company policy, approved tools, and contact | "Your policy" in `frontend/src/data/modules/foundations.js` |
+| Company policy, approved tools, and contact | The `callout` on "Sort information before you paste it" in `frontend/src/data/modules/foundations.js` |
 | Slide text, timing, and speaker notes | `frontend/src/data/modules/`, one file per module |
 | Cover, opening, and recap | `frontend/src/data/frame.js` |
 | Tool sidebars | `tools` in `personalization.js` and `delegation.js` |
-| Colors and type | `:root` in `frontend/src/assets/styles/deck.css` and `main.css`, and `screenColors` in `deckSections.js` |
+| Colors and type | `frontend/assets/css/theme.css`, following [DESIGN.md](DESIGN.md) |
+| Favicon and link preview image | `frontend/assets/images/`, which hold their own copies of the colors |
+| Address of the link preview image | `og:image` in `index.html` and `deck.html` |
 | Handouts | Markdown files in `frontend/handouts/`, then run the command below |
 
 ```bash
@@ -102,14 +105,29 @@ pip install markdown
 ```
 
 ```bash
-python3 tools/build_handouts.py
+python3 scripts/build_handouts.py
 ```
 
 Before you publish, check for contact details, access keys, tracking links, and broken links:
 
 ```bash
-python3 tools/check_content.py
+python3 scripts/check_content.py
 ```
+
+## Color contrast
+
+```bash
+python3 scripts/check-contrast.py
+```
+
+The script reads `theme.css` and tests every text, control, and background pairing in both themes. Normal text needs 4.5:1, and focus rings need 3:1. It exits with an error if any pairing fails. Current output:
+
+```text
+Light: 52 of 52 pairs pass. Lowest text contrast is 4.51:1, --warn on --surface-alt.
+Dark: 52 of 52 pairs pass. Lowest text contrast is 7.21:1, --primary on --success-tint.
+```
+
+One color changed to pass. In the light theme, `--warn` was `#B45309`, which reached 4.33:1 on `--surface-alt`. It is now `#B15009`, the nearest value that passes on every surface.
 
 ## Project structure
 
@@ -117,16 +135,23 @@ python3 tools/check_content.py
 frontend/               Everything Netlify publishes
   index.html            Home page
   deck.html             Slide deck
+  design-system.html    Every color, type style, and component in both themes
+  assets/
+    css/theme.css       All colors, type, and components
+    css/                Layout for each kind of page
+    fonts/              Three font families with their licenses
+    images/             Favicon and link preview image
   downloads/            PDF of the slides
   handouts/             Nine handouts, each in Markdown and HTML
   src/
-    assets/             Font, icon, and styles
-    components/         Slide layouts, module list, and practice exercise
+    components/         Slide layouts, callouts, prompts, and diagrams
     data/               All slide content, one file per module
     pages/              Script for each page
     utils/              Timing and slide counts
   vendor/reveal/        Reveal.js 6.0.2, unmodified
-tools/                  Handout builder, slide counter, and content checks
+scripts/                Contrast, content, and slide checks, and the handout
+                        builder
+DESIGN.md               Design reasons and how to re-skin the site
 FACILITATOR.md          Agendas, room setup, and discussion questions
 EVALUATION.md           Rubric, surveys, and knowledge check
 SOURCES.md              Sources, and claims that still need one
@@ -136,10 +161,12 @@ SOURCES.md              Sources, and claims that still need one
 
 - **No build step.** The site is plain HTML, CSS, and JavaScript, so it can be edited and published without installing anything.
 - **No empty folders.** Folders such as `api`, `hooks`, `redux`, and `context` belong to larger React apps. This site has no server or shared state.
-- **Everything published is in `frontend`.** That includes the handouts and Reveal.js, so the guides and tools stay out of the public site.
+- **Everything published is in `frontend`.** That includes the handouts and Reveal.js, so the guides and scripts stay out of the public site.
 - **Mistakes are in the appendix.** This protects practice time in 90 minutes. Each exercise slide links to them.
-- **Yellow means practice.** Black opens a module, and gray marks common mistakes. Each slide also says what it is in words.
-- **No slide animation beyond a short fade.** It turns off for people who prefer reduced motion.
+- **One theme file.** Slides, handouts, and the home page share `theme.css`. Files served to visitors sit in `frontend/assets`, because Netlify publishes only `frontend`.
+- **Teal means practice.** Indigo opens a module, and a darker ivory marks common mistakes. Each slide also says what it is in words.
+- **Short fades only.** They turn off for people who prefer reduced motion, and every step then shows at once.
+- **No typing effect.** The design brief allowed one. Showing prompts in steps already does that job with less movement.
 
 ## Sources and limitations
 
@@ -158,6 +185,6 @@ SOURCES.md              Sources, and claims that still need one
 | Code: HTML structure, CSS, JavaScript, and Python | MIT, in [LICENSE](LICENSE) |
 | Content: slide text, speaker notes, handouts, and guides | CC BY 4.0, in [LICENSE-CONTENT](LICENSE-CONTENT) |
 | Reveal.js | MIT, in `frontend/vendor/reveal/LICENSE` |
-| Inter font | SIL Open Font License, in `frontend/src/assets/fonts/LICENSE.txt` |
+| Source Serif 4, Inter, and JetBrains Mono | SIL Open Font License, in `frontend/assets/fonts/` |
 
 The split lets others reuse the code freely, and reuse the teaching material with credit to the author. Slide text sits inside JavaScript files. The wording there is content, and the code around it is MIT.

@@ -5,7 +5,7 @@ The slides carry short prompts. The speaker notes (press **S**) tell you what to
 ## Before the session
 
 1. Get the company's AI policy, the list of approved tools, and the name of the person who answers questions about them.
-2. Fill in the "Your policy" box on the slide "Sort information before you paste it."
+2. Fill in the caution box on the slide "Sort information before you paste it."
 3. Open the approved tool and confirm where its instructions, memory, and connection settings are today. Update the two "In your tool" sidebars if needed.
 4. Send the pre-workshop survey from [EVALUATION.md](EVALUATION.md) a week ahead.
 5. Print one set per person: practice materials, role profile template, delegation card, verification checklist, and 30-day plan. Keep the answer key for yourself.
@@ -13,7 +13,7 @@ The slides carry short prompts. The speaker notes (press **S**) tell you what to
 
 ## 90-minute session
 
-This uses the 35 core slides. Stop at "Pick one step for this week." Practice takes 47 of the 90 minutes.
+This uses the 36 core slides. Stop at "Pick one step for this week." Practice takes 47 of the 90 minutes.
 
 | Start | Block | Minutes | Practice |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Keep the exercises in modules 1, 4, and 9. They cover safety, checking, and what
 
 ## Half-day session
 
-Four hours, using the core slides and the appendix. After each module's exercise, use the link on the slide to open its appendix, then the link at the top to return.
+Four hours, using the core slides and the appendix. After each module's exercise, use the link on the slide to open its appendix, then the link at the bottom to return.
 
 | Start | Block | Minutes | What the extra time is for |
 | --- | --- | --- | --- |
