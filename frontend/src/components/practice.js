@@ -1,94 +1,72 @@
 import { summaryClaims } from '../data/summaryClaims.js';
 
-/** Return a new element with the given class name and text. */
-function createElement(tagName, className, text = '') {
-    const element = document.createElement(tagName);
-    element.className = className;
-    element.textContent = text;
-    return element;
+/** Return the HTML for one sentence and its two answer buttons. */
+function renderClaim({ text }, index) {
+    return `
+        <li>
+            <p id="claim-${index}" class="claim-text">${text}</p>
+            <div class="answers" role="group" aria-labelledby="claim-${index}">
+                <button type="button" data-answer="match">
+                    Matches the notes
+                </button>
+                <button type="button" data-answer="mistake">Mistake</button>
+            </div>
+            <p class="claim-feedback" aria-live="polite"></p>
+        </li>`;
 }
 
-/** Return a sentence button that toggles its own highlight. */
-function createClaimButton(claim) {
-    const button = createElement('button', 'claim');
-    button.type = 'button';
-    button.setAttribute('aria-pressed', 'false');
-    button.append(createElement('span', 'claim-text', claim.text));
-    button.addEventListener('click', () => {
-        const isMarked = button.getAttribute('aria-pressed') === 'true';
-        button.setAttribute('aria-pressed', String(!isMarked));
+/** Lock one sentence and explain the answer. Return whether it was right. */
+function gradeClaim(item, claim, chosenButton) {
+    const saidMatch = chosenButton.dataset.answer === 'match';
+    const isRight = saidMatch === claim.matchesNotes;
+    item.querySelectorAll('button').forEach(button => {
+        button.disabled = true;
     });
-    return button;
+    chosenButton.classList.add('is-chosen');
+    item.querySelector('.claim-feedback').innerHTML = `
+        <strong>${isRight ? 'Correct.' : 'Not quite.'}</strong>
+        ${claim.reason}`;
+    return isRight;
 }
 
-/** Return the explanation shown under a sentence after checking. */
-function createFeedback(claim, isMarked) {
-    const feedback = createElement('p', 'claim-feedback');
-    const isCorrect = isMarked !== claim.holdsUp;
-    const choice = isMarked ? 'You marked this' : 'You left this unmarked';
-    feedback.append(
-        createElement('strong', '', `${claim.verdict}. `),
-        `${claim.reason} `,
-        createElement(
-            'span',
-            'claim-choice',
-            `${choice}${isCorrect ? ', which is right.' : '.'}`,
-        ),
-    );
-    return feedback;
-}
-
-/** Count the sentences whose mark agrees with the evidence. */
-function countCorrect(buttons) {
-    return summaryClaims.filter((claim, i) => {
-        const isMarked = buttons[i].getAttribute('aria-pressed') === 'true';
-        return isMarked !== claim.holdsUp;
-    }).length;
-}
-
-/** Build the mark-up exercise inside the given section. */
+/** Build the exercise inside the given section. */
 export function setUpPractice(section) {
     const list = section.querySelector('#claims');
-    const checkButton = section.querySelector('#check');
-    const resetButton = section.querySelector('#reset');
     const result = section.querySelector('#result');
-    const buttons = summaryClaims.map(createClaimButton);
+    const resetButton = section.querySelector('#reset');
+    let grades = [];
 
-    // Place one button in each list item.
-    buttons.forEach(button => {
-        const item = document.createElement('li');
-        item.append(button);
-        list.append(item);
-    });
+    function start() {
+        grades = [];
+        list.innerHTML = summaryClaims.map(renderClaim).join('');
+        result.textContent = '';
+        resetButton.hidden = true;
+    }
 
-    checkButton.addEventListener('click', () => {
-        buttons.forEach((button, i) => {
-            const isMarked = button.getAttribute('aria-pressed') === 'true';
-            button.disabled = true;
-            button.after(createFeedback(summaryClaims[i], isMarked));
-        });
-        result.textContent = `You judged ${countCorrect(buttons)} of ` +
-            `${summaryClaims.length} sentences correctly. The summary also ` +
-            'left something out: two of the twelve agents stopped using ' +
-            'the tool.';
-        checkButton.hidden = true;
-        resetButton.hidden = false;
-        result.focus();
+    list.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) {
+            return;
+        }
+        const item = button.closest('li');
+        const index = [...list.children].indexOf(item);
+        grades.push(gradeClaim(item, summaryClaims[index], button));
+
+        // Show the score once every sentence has an answer.
+        if (grades.length === summaryClaims.length) {
+            const score = grades.filter(Boolean).length;
+            result.textContent = `You got ${score} of ${grades.length}. ` +
+                'A summary can sound right and still be wrong, so compare ' +
+                'it with the original.';
+            resetButton.hidden = false;
+        }
     });
 
     resetButton.addEventListener('click', () => {
-        list.querySelectorAll('.claim-feedback').forEach(feedback => {
-            feedback.remove();
-        });
-        buttons.forEach(button => {
-            button.disabled = false;
-            button.setAttribute('aria-pressed', 'false');
-        });
-        result.textContent = '';
-        checkButton.hidden = false;
-        resetButton.hidden = true;
-        buttons[0].focus();
+        start();
+        list.querySelector('button').focus();
     });
 
+    start();
     section.querySelector('#exercise').hidden = false;
 }

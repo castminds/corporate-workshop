@@ -1,39 +1,32 @@
-// Each claim is one sentence of the practice summary. The same sentences
-// appear on slides 10 and 11 of the deck, so change both together.
+// Each claim is one sentence of the summary in the home page exercise. The
+// notes it is compared with are in index.html, so change both together.
 export const summaryClaims = [
     {
-        text: 'Twelve support agents tested the drafting assistant for ' +
-            'four weeks.',
-        holdsUp: true,
-        verdict: 'Supported',
-        reason: 'The notes say this directly.',
+        text: 'Twelve employees tried the tool for four weeks.',
+        matchesNotes: true,
+        reason: 'The first note says exactly this.',
     },
     {
-        text: 'Median reply time fell by 20 percent.',
-        holdsUp: true,
-        verdict: 'Supported',
-        reason: 'The figure is not in the notes, but it follows from them. ' +
-            'Going from 10 minutes to 8 is a 20 percent drop.',
+        text: 'Customers were happier with the faster replies.',
+        matchesNotes: false,
+        reason: 'The customer rating was 4.3 before and 4.3 after. It did ' +
+            'not change.',
     },
     {
-        text: 'Customers were more satisfied with the faster replies.',
-        holdsUp: false,
-        verdict: 'Contradicted',
-        reason: 'Satisfaction was 4.3 before the pilot and 4.3 after it.',
+        text: 'Replies got two minutes faster.',
+        matchesNotes: true,
+        reason: 'Replies went from 10 minutes to 8, which is two minutes ' +
+            'faster.',
     },
     {
-        text: 'Accuracy held steady throughout the pilot.',
-        holdsUp: false,
-        verdict: 'No evidence',
-        reason: 'The team did not track errors, so nobody knows. This kind ' +
-            'of claim is easy to miss because nothing contradicts it.',
+        text: 'The replies were just as accurate as before.',
+        matchesNotes: false,
+        reason: 'Nobody counted errors, so nobody knows. The AI filled in ' +
+            'a gap.',
     },
     {
-        text: 'The company should now give the assistant to every support ' +
-            'team.',
-        holdsUp: false,
-        verdict: 'Overreach',
-        reason: 'It may be a good idea. One small pilot with no error data ' +
-            'does not establish it.',
+        text: 'All twelve employees used it until the end.',
+        matchesNotes: false,
+        reason: 'Two people stopped using it in week two.',
     },
 ];

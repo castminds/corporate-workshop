@@ -305,60 +305,67 @@ section {
   background: var(--mist);
 }
 
+.source-notes ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.exercise h3 + p {
+  margin-top: 0.5rem;
+}
+
 .claims {
-  margin: 1rem 0 1.5rem;
+  margin: 0.5rem 0 1.5rem;
   padding: 0;
   list-style: none;
 }
 
 .claims li {
+  padding-block: 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 
-.claim {
-  display: block;
-  width: 100%;
-  padding: 1rem 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
+.claim-text {
   font-size: 1.25rem;
   line-height: 1.4;
-  text-align: left;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.answers button {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
   cursor: pointer;
 }
 
-.claim:disabled {
+.answers button:enabled:hover {
+  background: var(--mist);
+}
+
+.answers button:disabled {
+  border-color: #b9b9b5;
+  color: var(--charcoal);
   cursor: default;
 }
 
-.claim-text {
-  padding: 0.1em 0.15em;
-  margin-left: -0.15em;
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat;
-  background-size: 0% 100%;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-size 220ms ease-out;
+.answers .is-chosen:disabled {
+  border-color: var(--ink);
+  background: var(--marker);
+  color: var(--ink);
 }
 
-.claim:enabled:hover .claim-text {
-  text-decoration: underline;
-  text-decoration-color: #767676;
-}
-
-.claim[aria-pressed="true"] .claim-text {
-  background-size: 100% 100%;
-}
-
-.claim-feedback {
-  padding-bottom: 1.1rem;
-  font-size: 1.05rem;
-}
-
-.claim-choice {
-  color: var(--charcoal);
+.claim-feedback:not(:empty) {
+  margin-top: 0.75rem;
 }
 
 #result {
@@ -394,9 +401,5 @@ section {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .claim-text {
-    transition: none;
   }
 }

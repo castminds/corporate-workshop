@@ -124,10 +124,11 @@
 
       <section id="practice" aria-labelledby="practice-title">
         <div class="intro">
-          <h2 id="practice-title">Can you spot what doesn’t hold up?</h2>
+          <h2 id="practice-title">Try it: catch the AI’s mistakes</h2>
           <p class="lead">
-            Read the notes, then select each sentence in the summary that the
-            notes do not support. Some sentences are fine.
+            A customer service team tried an AI writing tool. Their manager
+            took notes, and an AI turned the notes into a summary. Three of
+            the five sentences in the summary are wrong. Can you find them?
           </p>
         </div>
         <noscript>
@@ -139,24 +140,21 @@
         </noscript>
         <div id="exercise" class="exercise" hidden>
           <div class="source-notes">
-            <h3>Team lead’s notes</h3>
-            <p>
-              Twelve agents used the drafting assistant for four weeks. Median
-              reply time went from 10 minutes to 8. Customer satisfaction was
-              4.3 before and 4.3 after. Two agents stopped using it in week
-              two. We did not track errors in replies.
-            </p>
-            <p class="quiet">
-              The team, notes, and summary were written for this exercise.
-            </p>
+            <h3>The manager’s notes</h3>
+            <ul>
+              <li>Twelve employees used the tool for four weeks.</li>
+              <li>Replies took 10 minutes before and 8 minutes after.</li>
+              <li>The customer rating was 4.3 before and 4.3 after.</li>
+              <li>Two employees stopped using it in week two.</li>
+              <li>Nobody counted errors in the replies.</li>
+            </ul>
+            <p class="quiet">This example is made up for practice.</p>
           </div>
           <div>
-            <h3>AI summary</h3>
+            <h3>What the AI wrote</h3>
+            <p>Compare each sentence with the notes, then choose an answer.</p>
             <ol id="claims" class="claims"></ol>
-            <p id="result" tabindex="-1"></p>
-            <button id="check" class="button" type="button">
-              Check my marks
-            </button>
+            <p id="result" aria-live="polite"></p>
             <button id="reset" class="button" type="button" hidden>
               Try again
             </button>
