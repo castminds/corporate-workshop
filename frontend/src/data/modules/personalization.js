@@ -23,10 +23,13 @@ export const personalization = {
     slides: [
         {
             layout: 'points',
-            title: 'A role profile has five parts',
+            title: 'A role profile has six parts',
             minutes: 1,
             items: [
-                ['Role', 'What you do and what you are responsible for'],
+                ['Background', 'Your education, experience, and skills'],
+                ['Role and company', `
+                    What you are responsible for, and what your company does
+                `],
                 ['Audience', 'Who reads your work and what they care about'],
                 ['Tone', 'Three words, plus one phrase you would never use'],
                 ['Formats', 'The shapes you use most: email, table, summary'],
@@ -36,9 +39,9 @@ export const personalization = {
             ],
             notes: {
                 say: `
-                    Describe the job, not the person. The assistant needs to
-                    know what good work looks like in your role. It does not
-                    need private details about you.
+                    Give as much detail as you can. The assistant needs to
+                    know where you are coming from and what good work looks
+                    like in your role. Leave out anything confidential.
                 `,
                 ask: 'Which part would change your results the most?',
                 watch: `
@@ -53,22 +56,24 @@ export const personalization = {
             minutes: 1.5,
             label: 'Setup interview',
             prompt: [
-                'Help me write standing instructions for my AI assistant.',
-                `Interview me first. Ask one question at a time, up to eight,
-                about my role, readers, tone, formats, and the corrections I
-                repeat. Do not ask for anything confidential.`,
-                `Then write rules I can paste into my settings, in under 200
-                words. Make each rule specific enough to check.`,
-                `Say when to ask me a question and what to do if a fact is
-                missing.`,
-                'Test the rules on one task. Tell me which to cut.',
+                'Help me write detailed instructions for my AI assistant.',
+                `Interview me first, one question at a time. Cover my
+                background, education, role, company, goals, readers, tone,
+                formats, and the corrections I repeat. Keep going until
+                nothing is missing. Do not ask for anything confidential.`,
+                `Then write complete instructions I can paste into my
+                settings. Keep every useful detail. Make each rule specific
+                enough to check, and say what to do if a fact is missing.`,
+                'Test them on one task. Tell me what to add.',
             ],
             aside: [
                 ['Interview first', 'Questions bring out what you forget.'],
-                ['Rules you can check', `
-                    “Under 100 words” is clearer than “be concise.”
+                ['Give the full picture', `
+                    Background and company details shape every answer.
                 `],
-                ['Test, then trim', 'Cut rules that change nothing.'],
+                ['Rules you can check', `
+                    “Put the deadline first” is clearer than “be helpful.”
+                `],
                 ['Full version', `
                     In the <a href="handouts/role-profile-template.html">role
                     profile handout</a>
@@ -79,13 +84,15 @@ export const personalization = {
                     The assistant asks, you answer, and it writes the draft.
                     You still decide what stays. Save the result where your
                     approved tool keeps its instructions, then open a new chat
-                    to test it. Length limits differ by tool, so shorter is
-                    safer.
+                    to test it. Some tools cap how much the settings field
+                    holds. If yours does, keep the full version in a file and
+                    attach it.
                 `,
                 ask: 'Which correction do you make most often?',
                 watch: `
                     People sharing client names or personal details during the
-                    interview. Describe the job, not the people in it.
+                    interview. Work background is fine. Other people’s
+                    details are not.
                 `,
             },
         },
@@ -107,19 +114,19 @@ export const personalization = {
         success: 'You can name what your profile changed.',
         notes: {
             say: `
-                A rough profile is enough. People can improve it during the
-                week. The template has a sample update written without a
+                A rough profile is enough for today. People can add detail
+                during the week. The template has a sample update written without a
                 profile, so anyone without a tool can mark what theirs would
                 change.
             `,
             ask: 'What did your profile change that you did not expect?',
             watch: `
-                Long profiles. If someone has filled a page, ask which three
-                lines matter most.
+                Thin profiles. If someone has one line per part, ask for a
+                fact or an example that would make it theirs.
             `,
         },
     },
-    nextStep: 'Use your profile for three tasks, then edit one line.',
+    nextStep: 'Use your profile for three tasks, then add what was missing.',
     appendix: [
         {
             layout: 'points',
@@ -154,10 +161,10 @@ export const personalization = {
         rows: [
             ['Asking for a “professional” tone',
                 'Name three words and one phrase to avoid'],
-            ['Writing a page of instructions',
-                'Keep the few lines that change the result'],
+            ['Writing one vague line about yourself',
+                'Add your background, role, company, and examples'],
             ['Saving private details to memory',
-                'Describe the job, not the people'],
+                'Keep to work details, and leave other people out'],
             ['Setting it once and forgetting it',
                 'Review it when your role or team changes'],
         ],

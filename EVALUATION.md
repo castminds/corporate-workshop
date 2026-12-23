@@ -14,7 +14,7 @@ Use this to find out whether the workshop changed what people do, not only wheth
 | Module | Objective | Not yet | Meets the objective | Goes further |
 | --- | --- | --- | --- | --- |
 | 1 | Explain why fluent answers can be wrong, and sort information | Sorts by instinct, with no reason | Sorts the ten cards and gives a reason for each | Spots information that is identifiable without a name |
-| 2 | Write a role profile | Uses only broad words such as "professional" | Includes role, audience, tone, formats, and limits | Names which line changed the result |
+| 2 | Write a role profile | Uses only broad words such as "professional" | Includes background, role and company, audience, tone, formats, and limits | Names which line changed the result |
 | 3 | Write an effective prompt | Leaves the reader or purpose out | A partner can act without guessing | Changes one thing at a time and explains the effect |
 | 4 | Check a draft against its source | Relies on how it reads | Finds the planted errors and points to the evidence | Notices what the draft left out |
 | 5 | Delegate an email or calendar task safely | Asks the assistant to act without review | Uses all four parts and reviews the draft | Catches the conflict and the planted instruction |

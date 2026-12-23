@@ -162,6 +162,12 @@ tbody th {
     font-size: 14pt;
   }
 
+  /* Keep a heading and its introduction with what they introduce. */
+  h2,
+  h2 + p {
+    break-after: avoid;
+  }
+
   .prompt-block,
   thead th {
     background: var(--surface);
