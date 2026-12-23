@@ -4,9 +4,10 @@ import {
     renderAppendix,
     renderCover,
     renderModule,
-    renderRecap,
     renderStandaloneSlide,
 } from '../components/deckSections.js';
+import { setUpCopyButtons } from '../components/promptBlock.js';
+import { setUpThemeToggle } from '../components/themeToggle.js';
 import { appendix, cover, habits, recap } from '../data/frame.js';
 import { modules } from '../data/modules.js';
 
@@ -18,9 +19,14 @@ document.querySelector('.slides').innerHTML = [
     renderCover(cover),
     renderStandaloneSlide(habits),
     ...modules.map(renderModule),
-    renderRecap(recap, modules),
+    renderStandaloneSlide(recap),
     renderAppendix(appendix, modules),
 ].join('');
+
+// Number the slides in reading order.
+document.querySelectorAll('.page-number').forEach((number, index) => {
+    number.textContent = index + 1;
+});
 
 const deck = new Reveal({
     width: 1280,
@@ -31,9 +37,18 @@ const deck = new Reveal({
     // The arrow keys visit every slide, so no slide is skipped by accident.
     navigationMode: 'linear',
     transition: prefersReducedMotion ? 'none' : 'fade',
-    transitionSpeed: 'fast',
+    // Without motion, every step of a slide shows at once.
+    fragments: !prefersReducedMotion,
+    controlsTutorial: false,
     pdfSeparateFragments: false,
     pdfMaxPagesPerSlide: 1,
     plugins: [RevealNotes],
 });
 deck.initialize();
+
+setUpCopyButtons();
+const switchTheme = setUpThemeToggle(document.querySelector('.theme-toggle'));
+deck.addKeyBinding(
+    { keyCode: 84, key: 'T', description: 'Switch theme' },
+    switchTheme,
+);

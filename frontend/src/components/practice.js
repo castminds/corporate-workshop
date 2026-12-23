@@ -1,3 +1,4 @@
+import { renderIcon } from './icons.js';
 import { summaryClaims } from '../data/summaryClaims.js';
 
 /** Return the HTML for one sentence and its two answer buttons. */
@@ -24,6 +25,7 @@ function gradeClaim(item, claim, chosenButton) {
     });
     chosenButton.classList.add('is-chosen');
     item.querySelector('.claim-feedback').innerHTML = `
+        ${renderIcon(isRight ? 'strong' : 'weak')}
         <strong>${isRight ? 'Correct.' : 'Not quite.'}</strong>
         ${claim.reason}`;
     return isRight;

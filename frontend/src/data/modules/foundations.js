@@ -22,10 +22,10 @@ export const foundations = {
     slides: [
         {
             layout: 'bars',
-            title: 'An assistant writes by predicting likely text',
+            title: 'An assistant predicts likely text',
             minutes: 1.5,
-            lead: '“The quarterly report is due on ___”',
-            caption: 'Chance of each next word (%), invented for teaching',
+            sentence: '“The quarterly report is due on ___”',
+            caption: 'Example: chance of each next word (%), invented',
             bars: [
                 ['Friday', 38],
                 ['Monday', 24],
@@ -33,6 +33,10 @@ export const foundations = {
                 ['Thursday', 12],
                 ['time', 9],
             ],
+            callout: {
+                type: 'concept',
+                text: 'Likely text is often correct. Nothing guarantees it.',
+            },
             notes: {
                 say: `
                     These numbers are invented to show the idea. A language
@@ -84,51 +88,45 @@ export const foundations = {
             },
         },
         {
-            layout: 'columns',
+            layout: 'buckets',
             title: 'Sort information before you paste it',
             minutes: 2.5,
-            columns: [
+            buckets: [
                 {
                     label: 'OK to enter',
-                    items: [
-                        'Public information',
-                        'Invented examples',
-                        'General how-to questions',
-                    ],
+                    tone: 'success',
+                    icon: 'strong',
+                    text: `
+                        Public information, invented examples, and general
+                        how-to questions
+                    `,
                 },
                 {
                     label: 'Ask first',
-                    tone: 'tone-ask',
-                    items: [
-                        'Internal documents',
-                        'Project plans and meeting notes',
-                        'Contracts and supplier details',
-                    ],
+                    tone: 'caution',
+                    icon: 'caution',
+                    text: `
+                        Internal documents, meeting notes, and contracts
+                    `,
                 },
                 {
                     label: 'Never enter',
-                    tone: 'tone-stop',
-                    items: [
-                        'Passwords and access keys',
-                        'Customer or employee records',
-                        'Health, pay, or legal matters',
-                    ],
-                },
-                {
-                    label: 'Your policy',
-                    tone: 'tone-blank',
-                    items: [
-                        '[Approved tools]',
-                        '[Extra rules]',
-                        '[Who to ask]',
-                    ],
+                    tone: 'never',
+                    icon: 'never',
+                    text: `
+                        Passwords, customer or employee records, and health,
+                        pay, or legal matters
+                    `,
                 },
             ],
-            footnote: `
-                A starting point, not legal or security advice. Your company’s
-                policy comes first, so fill in the last box before you
-                present.
-            `,
+            // Replace the brackets with the client's own policy.
+            callout: {
+                type: 'caution',
+                text: `
+                    Your company’s policy comes first. Approved tools: [add].
+                    Extra rules: [add]. Who to ask: [add].
+                `,
+            },
             notes: {
                 say: `
                     Removing a name does not always make information
@@ -146,7 +144,7 @@ export const foundations = {
         },
     ],
     exercise: {
-        title: 'sort ten pieces of data',
+        title: 'Sort ten pieces of data',
         minutes: 7,
         steps: [
             'Read the ten data cards in Part A.',

@@ -6,15 +6,49 @@
     <title>AI Assistants at Work: slide deck</title>
     <meta
       name="description"
-      content="Slides for a practical workshop on using generative AI assistants in daily work."
+      content="A practical workshop that helps teams use AI tools well to work more efficiently and live more intentionally."
     />
-    <link rel="icon" href="src/assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Assistants at Work" />
+    <meta
+      property="og:description"
+      content="A practical workshop that helps teams use AI tools well to work more efficiently and live more intentionally."
+    />
+    <meta
+      property="og:image"
+      content="https://castminds-corporate-workshop.netlify.app/assets/images/social.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AI Assistants at Work, a workshop by CAST Minds"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/source-serif-4-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/inter-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="src/utils/applyTheme.js"></script>
     <link rel="stylesheet" href="vendor/reveal/reset.css" />
     <link rel="stylesheet" href="vendor/reveal/reveal.css" />
-    <link rel="stylesheet" href="src/assets/styles/deck.css" />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <link rel="stylesheet" href="assets/css/deck.css" />
     <script type="module" src="src/pages/deck.js"></script>
   </head>
   <body>
+    <button class="theme-toggle deck-toggle" type="button">Dark theme</button>
     <main>
       <div class="reveal">
         <div class="slides"></div>

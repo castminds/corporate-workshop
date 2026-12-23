@@ -49,7 +49,7 @@ export const personalization = {
         },
     ],
     exercise: {
-        title: 'write your role profile',
+        title: 'Write your role profile',
         minutes: 5,
         steps: [
             'Fill in the template for your own job.',

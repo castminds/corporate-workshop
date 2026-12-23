@@ -22,17 +22,10 @@ export const prompts = {
     },
     slides: [
         {
-            layout: 'points',
+            layout: 'diagram',
             title: 'Six parts of a useful prompt',
             minutes: 2,
-            items: [
-                ['Task', 'What you want done, starting with a verb'],
-                ['Context', 'What a new colleague would need to know'],
-                ['Constraints', 'Limits, facts to use, and things to avoid'],
-                ['Format', 'The shape and length of the answer'],
-                ['Audience', 'Who will read it and what they already know'],
-                ['Success criteria', 'How you will judge whether it worked'],
-            ],
+            diagram: 'promptFramework',
             notes: {
                 say: `
                     You will not need all six every time. A quick question may
@@ -47,27 +40,18 @@ export const prompts = {
             },
         },
         {
-            layout: 'compare',
+            layout: 'promptCompare',
             title: 'Weak and strong versions of one request',
             minutes: 2,
-            panels: [
-                {
-                    label: 'Weak',
-                    text: '“Write an email about the new expense system.”',
-                },
-                {
-                    label: 'Strong',
-                    isStrong: true,
-                    text: [
-                        `“Draft an email asking managers to submit March
-                        expenses in the new system by April 9.`,
-                        `Most of the 40 managers have not logged in yet. The
-                        old system closes April 2.`,
-                        `Use only these facts. Put the deadline first, then
-                        three numbered steps, in under 120 words.`,
-                        `They should know what to do after one reading.”`,
-                    ],
-                },
+            weak: 'Write an email about the new expense system.',
+            strong: [
+                `Draft an email asking managers to submit March expenses in
+                the new system by April 9.`,
+                `Most of the 40 managers have not logged in yet. The old
+                system closes April 2.`,
+                `Use only these facts. Put the deadline first, then three
+                numbered steps, in under 120 words.`,
+                'They should know what to do after one reading.',
             ],
             notes: {
                 say: `
@@ -84,7 +68,7 @@ export const prompts = {
         },
     ],
     exercise: {
-        title: 'rewrite three weak prompts',
+        title: 'Rewrite three weak prompts',
         minutes: 7,
         steps: [
             'Read the three weak prompts in Part C.',
@@ -127,9 +111,12 @@ export const prompts = {
                     After three tries, start a new chat with a better prompt.
                 `],
             ],
-            footnote: `
-                “Make it better” gives the assistant nothing to act on.
-            `,
+            callout: {
+                type: 'caution',
+                text: `
+                    “Make it better” gives the assistant nothing to act on.
+                `,
+            },
             notes: {
                 say: `
                     Changing one thing at a time shows you what worked.

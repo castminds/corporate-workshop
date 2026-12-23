@@ -26,6 +26,7 @@ export const cover = {
 
 export const habits = {
     layout: 'steps',
+    label: 'Opening',
     title: 'Four habits run through every module',
     minutes: 2,
     steps: [
@@ -34,10 +35,13 @@ export const habits = {
         ['Check', 'Verify the claims that matter before you use them.'],
         ['Own', 'Stay responsible for anything you send or save.'],
     ],
-    footnote: `
-        Yellow slides are practice. Work alone or in pairs, on paper or in
-        your company’s approved tool. Speaking up is optional.
-    `,
+    callout: {
+        type: 'exercise',
+        text: `
+            Slides with this label are practice. Work alone or in pairs, on
+            paper or in your approved tool. Speaking up is optional.
+        `,
+    },
     notes: {
         say: `
             These four words are the short version of the workshop. Name the
@@ -53,11 +57,23 @@ export const habits = {
 };
 
 export const recap = {
+    layout: 'steps',
+    label: 'Recap',
     title: 'Pick one step for this week',
     minutes: 5,
-    footnote: `
-        Before you leave: rate your confidence again and take the short quiz.
-    `,
+    steps: [
+        ['Protect', 'Find your company’s AI policy and save the link.'],
+        ['Brief', 'Rewrite one prompt you already use.'],
+        ['Check', 'Use the checklist on one real draft.'],
+        ['Own', 'Do your first task once before Friday.'],
+    ],
+    callout: {
+        type: 'tip',
+        text: `
+            Before you leave, rate your confidence again and take the short
+            knowledge check.
+        `,
+    },
     notes: {
         say: `
             One step is enough. A small plan that happens is worth more than an

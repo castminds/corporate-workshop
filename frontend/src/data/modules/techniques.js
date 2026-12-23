@@ -32,13 +32,15 @@ export const techniques = {
                     '“Explain this to a new hire in finance.”'],
                 ['The view is narrow', 'Assign a role',
                     '“Read this as a skeptical customer.”'],
-                ['The draft feels weak', 'Ask for a critique',
+                ['The draft is weak', 'Ask for a critique',
                     '“Name the three weakest points.”'],
                 ['The task is large', 'Break it into steps',
                     '“Outline it first. Stop there.”'],
-                ['It worked', 'Save the prompt',
-                    'Note when to use it'],
             ],
+            callout: {
+                type: 'tip',
+                text: 'When a prompt works, save it and note when to use it.',
+            },
             notes: {
                 say: `
                     A role changes the angle and the vocabulary. It does not
@@ -51,7 +53,7 @@ export const techniques = {
         },
     ],
     exercise: {
-        title: 'get options, then a critique',
+        title: 'Get options, then a critique',
         minutes: 2.5,
         steps: [
             'Choose a prompt you wrote today.',

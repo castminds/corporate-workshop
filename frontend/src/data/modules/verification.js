@@ -22,24 +22,29 @@ export const verification = {
     },
     slides: [
         {
-            layout: 'table',
-            title: 'Seven things to check',
+            layout: 'diagram',
+            title: 'Check the claims, then the fit',
             minutes: 2,
-            headers: ['Check', 'Ask yourself'],
-            rows: [
+            diagram: 'verificationLoop',
+            isStepped: true,
+            items: [
                 ['Facts', 'Does the source actually say this?'],
-                ['Numbers', 'Can I recalculate it from the original figures?'],
-                ['Names', 'Is this the right person, with the right role?'],
-                ['Dates', 'Do the day, date, and time zone agree?'],
-                ['Sources', 'Did I open it, and does it support the claim?'],
-                ['Tone', 'Would I say this to this reader?'],
-                ['Policy fit', 'Am I allowed to share this, in this way?'],
+                ['Numbers', 'Can I recalculate it?'],
+                ['Names, dates', 'Right person, day, and time zone?'],
+                ['Sources', 'Did I open it and find the claim?'],
+                ['Tone, policy', 'Can I say this, here, to this reader?'],
             ],
+            callout: {
+                type: 'verify',
+                text: `
+                    “Are you sure?” is not a check. Go back to the original.
+                `,
+            },
             notes: {
                 say: `
                     Mark every name, number, date, and source first, then
-                    match each one to the original. The first five checks have
-                    a right answer. The last two are judgments, and they
+                    match each one to the original. The first four checks have
+                    a right answer. Tone and policy are judgments, and they
                     belong to you.
                 `,
                 ask: 'Which check would you be tempted to skip?',
@@ -51,7 +56,7 @@ export const verification = {
         },
     ],
     exercise: {
-        title: 'find four planted errors',
+        title: 'Find four planted errors',
         minutes: 7,
         steps: [
             'Read the project notes and the AI-style draft in Part D.',

@@ -1,4 +1,7 @@
-import { slideLayouts } from './slideLayouts.js';
+import { renderCallout } from './callout.js';
+import { diagrams } from './diagrams.js';
+import { renderIcon } from './icons.js';
+import { renderLayout } from './slideLayouts.js';
 import {
     addMinutes,
     describeMinutes,
@@ -10,39 +13,48 @@ const noteLabels = { say: 'Say', ask: 'Ask', watch: 'Watch for' };
 // Reveal.js uses these to fill the screen around the slide. They match the
 // slide backgrounds in deck.css.
 const screenColors = {
-    cover: '#161616',
-    goal: '#161616',
-    divider: '#161616',
-    exercise: '#f4dd94',
-    mistakes: '#f2f2f0',
+    cover: 'var(--divider-bg)',
+    goal: 'var(--divider-bg)',
+    divider: 'var(--divider-bg)',
+    exercise: 'var(--accent-tint)',
+    mistakes: 'var(--surface-alt)',
 };
 
 /** Render speaker notes with the time first, so pacing is easy to find. */
-function renderNotes({ minutes, notes }) {
+function renderNotes({ minutes, notes, diagram }) {
     const parts = Object.entries(noteLabels)
         .filter(([key]) => notes[key])
-        .map(([key, label]) => `
-            <p><strong>${label}:</strong> ${notes[key]}</p>`);
+        .map(([key, label]) => [label, notes[key]]);
+    if (diagram) {
+        parts.push(['Diagram', diagrams[diagram].description]);
+    }
+    const text = parts.map(([label, note]) => `
+        <p><strong>${label}:</strong> ${note}</p>`);
     return `
         <aside class="notes">
             <p><strong>Time:</strong> ${describeMinutes(minutes)}</p>
-            ${parts.join('')}
+            ${text.join('')}
         </aside>`;
 }
 
 /** Wrap slide content in a section that Reveal.js can display. */
 function renderSection(slide, options, content) {
     const { kind, tier = 'core', label = '', id = '' } = options;
+    const color = screenColors[kind];
     return `
         <section
             class="slide-${kind}"
             ${id ? `id="${id}"` : ''}
+            ${color === screenColors.cover ? 'data-state="on-divider"' : ''}
             data-tier="${tier}"
-            data-background-color="${screenColors[kind] ?? '#ffffff'}"
+            data-background-color="${color ?? 'var(--bg)'}"
             data-timing="${slide.minutes * 60}">
             <div class="slide-body">
-                ${label ? `<p class="module-label">${label}</p>` : ''}
-                ${content}
+                <div class="slide-main">${content}</div>
+                <footer class="slide-footer">
+                    <p>${label}</p>
+                    <p>CAST Minds <span class="page-number"></span></p>
+                </footer>
             </div>
             ${renderNotes(slide)}
         </section>`;
@@ -51,15 +63,15 @@ function renderSection(slide, options, content) {
 function renderLesson(slide, options) {
     return renderSection(slide, { ...options, kind: 'lesson' }, `
         <h2>${slide.title}</h2>
-        ${slideLayouts[slide.layout](slide)}`);
+        ${renderLayout(slide)}`);
 }
 
 /** Render the module opener: title, objective, and problem on one slide. */
-function renderGoal(module, number) {
+function renderGoal(module, number, label) {
     const minutes = describeMinutes(addMinutes(listCoreSlides(module)));
     const { goal, id, title } = module;
-    return renderSection(goal, { kind: 'goal', id }, `
-        <p class="module-label">Module ${number}, ${minutes}</p>
+    return renderSection(goal, { kind: 'goal', id, label }, `
+        <p class="eyebrow">Module ${number}, ${minutes}</p>
         <h2>${title}</h2>
         <dl>
             <div><dt>You will be able to</dt><dd>${goal.objective}</dd></div>
@@ -71,11 +83,15 @@ function renderExercise({ exercise, id }, label) {
     const steps = exercise.steps.map(step => `<li>${step}</li>`).join('');
     const minutes = describeMinutes(exercise.minutes);
     return renderSection(exercise, { kind: 'exercise', label }, `
-        <h2>Exercise: ${exercise.title}</h2>
+        <h2>${exercise.title}</h2>
         <div class="exercise-body">
-            <ol>${steps}</ol>
+            <div class="callout callout-exercise">
+                <p class="callout-label">
+                    ${renderIcon('exercise')} Exercise, ${minutes}
+                </p>
+                <ol>${steps}</ol>
+            </div>
             <dl>
-                <div><dt>Time</dt><dd>${minutes}</dd></div>
                 <div><dt>Handout</dt><dd>
                     <a href="handouts/${exercise.handout.file}.html"
                         >${exercise.handout.label}</a>
@@ -88,13 +104,15 @@ function renderExercise({ exercise, id }, label) {
         </div>`);
 }
 
-function renderMistakes({ mistakes }, options) {
+function renderMistakes({ mistakes, nextStep }, options) {
     return renderSection(mistakes, { ...options, kind: 'mistakes' }, `
         <h2>Common mistakes</h2>
-        ${slideLayouts.table({
+        ${renderLayout({
+            layout: 'table',
             headers: ['Instead of', 'Try'],
             rows: mistakes.rows,
-        })}`);
+        })}
+        ${renderCallout({ type: 'tip', text: `This week: ${nextStep}` })}`);
 }
 
 /** Render the core slides of one module as a vertical stack. */
@@ -103,7 +121,7 @@ export function renderModule(module, index) {
     const label = `${number}. ${module.shortTitle}`;
     return `
         <section>
-            ${renderGoal(module, number)}
+            ${renderGoal(module, number, label)}
             ${module.slides
                 .map(slide => renderLesson(slide, { label })).join('')}
             ${renderExercise(module, label)}
@@ -149,15 +167,5 @@ export function renderCover(cover) {
 
 /** Render a core slide that sits outside the modules. */
 export function renderStandaloneSlide(slide) {
-    return renderLesson(slide, {});
-}
-
-/** Render the recap, built from the next step in each module. */
-export function renderRecap(recap, modules) {
-    const steps = modules.map((module, index) => `
-        <li><strong>${index + 1}.</strong> ${module.nextStep}</li>`).join('');
-    return renderSection(recap, { kind: 'recap', id: 'recap' }, `
-        <h2>${recap.title}</h2>
-        <ul>${steps}</ul>
-        <p class="footnote">${recap.footnote}</p>`);
+    return renderLesson(slide, { label: slide.label });
 }

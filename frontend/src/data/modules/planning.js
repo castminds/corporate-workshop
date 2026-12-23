@@ -21,19 +21,19 @@ export const planning = {
             layout: 'prompt',
             title: 'A daily brief you can reuse',
             minutes: 1.5,
+            label: 'Daily brief',
             prompt: [
-                '“Here are my calendar and task list for today.',
-                `Give me: my three priorities with a reason for each, the
-                first small step for the first one, and anything that
-                conflicts.`,
+                'Here are my calendar and task list for today.',
+                `Give me my three priorities with a reason for each, the first
+                small step for the first one, and anything that conflicts.`,
                 'List what can wait. Leave at least one hour unplanned.',
                 `Use only what I gave you, and ask if a due date is missing.
-                Keep it under 150 words.”`,
+                Keep it under 150 words.`,
             ],
             aside: [
                 ['Three priorities', 'A longer list is harder to start.'],
                 ['First small step', 'It should take under ten minutes.'],
-                ['What can wait', 'You are allowed to stop thinking about it.'],
+                ['What can wait', 'You can stop thinking about it.'],
             ],
             notes: {
                 say: `
@@ -48,7 +48,7 @@ export const planning = {
         },
     ],
     exercise: {
-        title: 'build your daily brief',
+        title: 'Build your daily brief',
         minutes: 3.5,
         steps: [
             'Copy the daily brief prompt from the prompt library.',
@@ -72,29 +72,20 @@ export const planning = {
     nextStep: 'Run your daily brief on three workdays.',
     appendix: [
         {
-            layout: 'table',
+            layout: 'diagram',
             title: 'Four more prompts for the work week',
             minutes: 3,
-            headers: ['Use it for', 'Ask the assistant to'],
-            rows: [
-                ['Weekly plan', `
-                    Compare my tasks with my open hours, and tell me what does
-                    not fit
-                `],
-                ['Priority triage', `
-                    Sort tasks into do first, schedule, hand off, and drop,
-                    with a reason for each
-                `],
-                ['Time-blocking', `
-                    Put my hardest task in [time of day], and leave one hour
-                    open as a buffer
-                `],
-                ['Shutdown summary', `
-                    Ask what is done and what is open, then write my first
-                    step for tomorrow
-                `],
+            diagram: 'weekGrid',
+            items: [
+                ['Weekly plan', 'Tell me what does not fit my open hours.'],
+                ['Priority triage', 'Do first, schedule, hand off, or drop.'],
+                ['Time-blocking', 'Protect focus time. Leave one hour open.'],
+                ['Shutdown', 'Write my first step for tomorrow.'],
             ],
-            footnote: 'The full prompts are in the prompt library.',
+            callout: {
+                type: 'tip',
+                text: 'Copy the full prompts from the prompt library.',
+            },
             notes: {
                 say: `
                     The assistant can sort by due date. It cannot see a

@@ -8,32 +8,58 @@
       name="description"
       content="A practical workshop that helps teams use AI tools well to work more efficiently and live more intentionally."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="src/assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Assistants at Work" />
+    <meta
+      property="og:description"
+      content="A practical workshop that helps teams use AI tools well to work more efficiently and live more intentionally."
+    />
+    <meta
+      property="og:image"
+      content="https://castminds-corporate-workshop.netlify.app/assets/images/social.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AI Assistants at Work, a workshop by CAST Minds"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
-      href="src/assets/fonts/inter.woff2"
+      href="assets/fonts/source-serif-4-latin-700-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="src/assets/styles/main.css" />
+    <link
+      rel="preload"
+      href="assets/fonts/inter-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="src/utils/applyTheme.js"></script>
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
     <script type="module" src="src/pages/home.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header>
+    <header class="site-header">
       <a class="brand" href="#main">CAST Minds Professional Development</a>
       <nav aria-label="Main">
         <a href="#modules">Modules</a>
         <a href="#handouts">Handouts</a>
         <a href="#practice">Practice</a>
+        <button class="theme-toggle" type="button">Dark theme</button>
       </nav>
     </header>
 
     <main id="main">
-      <section class="hero">
-        <h1>AI Assistants <mark>at Work</mark></h1>
+      <section class="section hero">
+        <h1>AI Assistants at Work</h1>
         <p class="lead">
           A workshop that helps teams use AI tools well to work more
           efficiently and live more intentionally.
@@ -46,7 +72,7 @@
         </div>
       </section>
 
-      <section id="modules" class="modules" aria-labelledby="modules-title">
+      <section id="modules" class="section" aria-labelledby="modules-title">
         <div class="intro">
           <h2 id="modules-title">Nine modules, 90 minutes</h2>
           <p class="lead" id="deck-summary">
@@ -68,11 +94,12 @@
             <div><dt>Overview</dt><dd>Esc or O</dd></div>
             <div><dt>Speaker notes</dt><dd>S</dd></div>
             <div><dt>Full screen</dt><dd>F</dd></div>
+            <div><dt>Light or dark</dt><dd>T</dd></div>
           </dl>
         </div>
       </section>
 
-      <section id="handouts" class="handouts" aria-labelledby="handouts-title">
+      <section id="handouts" class="section section-quiet handouts" aria-labelledby="handouts-title">
         <div class="intro">
           <h2 id="handouts-title">Handouts to print or copy</h2>
         </div>
@@ -122,7 +149,7 @@
         </ul>
       </section>
 
-      <section id="practice" aria-labelledby="practice-title">
+      <section id="practice" class="section" aria-labelledby="practice-title">
         <div class="intro">
           <h2 id="practice-title">Try it: catch the AI’s mistakes</h2>
           <p class="lead">
@@ -139,7 +166,7 @@
           </p>
         </noscript>
         <div id="exercise" class="exercise" hidden>
-          <div class="source-notes">
+          <div class="source-notes card">
             <h3>The manager’s notes</h3>
             <ul>
               <li>Twelve employees used the tool for four weeks.</li>

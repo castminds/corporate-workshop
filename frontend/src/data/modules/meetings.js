@@ -21,34 +21,32 @@ export const meetings = {
     },
     slides: [
         {
-            layout: 'compare',
+            layout: 'panels',
             title: 'Every action needs an owner and a date',
             minutes: 1.5,
-            panels: [
-                {
-                    label: 'What the notes say',
-                    text: [
-                        '“Someone needs to check the printer.”',
-                        '“Marcus will look into parking costs.”',
-                    ],
-                },
-                {
-                    label: 'What the action list should say',
-                    isStrong: true,
-                    text: [
-                        `<strong>Check the printer.</strong> Owner: not named.
-                        Date: not given.`,
-                        `<strong>Confirm parking costs.</strong> Owner:
-                        Marcus. Date: not given.`,
-                        `<strong>To resolve:</strong> who checks the printer,
-                        and when Marcus will reply.`,
-                    ],
-                },
-            ],
-            footnote: `
-                Tell the assistant: “If an owner or date is missing, write
-                ‘not given.’ Do not fill it in.”
-            `,
+            before: {
+                label: 'What the notes say',
+                lines: [
+                    '“Someone needs to check the printer.”',
+                    '“Marcus will look into parking costs.”',
+                ],
+            },
+            after: {
+                label: 'What the action list should say',
+                lines: [
+                    `<strong>Check the printer.</strong> Owner: not given.
+                    Date: not given.`,
+                    `<strong>Confirm parking costs.</strong> Owner: Marcus.
+                    Date: not given.`,
+                ],
+            },
+            callout: {
+                type: 'verify',
+                text: `
+                    Ask for “not given” when an owner or date is missing. Then
+                    ask the team, not the assistant.
+                `,
+            },
             notes: {
                 say: `
                     A tidy table tempts an assistant, and us, to fill every
@@ -59,7 +57,7 @@ export const meetings = {
         },
     ],
     exercise: {
-        title: 'turn notes into actions',
+        title: 'Turn notes into actions',
         minutes: 3.5,
         steps: [
             'Read the meeting notes in Part G.',

@@ -30,10 +30,13 @@ export const habits = {
                 ['Week 3: Save', 'Keep the best prompt. Add a second task.'],
                 ['Week 4: Decide', 'Compare, then keep, change, or drop it.'],
             ],
-            footnote: `
-                Missed a day or a week? Continue where you stopped. There is
-                nothing to catch up on.
-            `,
+            callout: {
+                type: 'tip',
+                text: `
+                    Missed a day or a week? Continue where you stopped. There
+                    is nothing to catch up on.
+                `,
+            },
             notes: {
                 say: `
                     Thirty days is the length of this plan. It is not a claim
@@ -47,7 +50,7 @@ export const habits = {
         },
     ],
     exercise: {
-        title: 'choose three tasks and a measure',
+        title: 'Choose three tasks and a measure',
         minutes: 4.5,
         steps: [
             'List three tasks you do every week.',
