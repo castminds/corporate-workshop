@@ -120,8 +120,8 @@ export const prompts = {
             notes: {
                 say: `
                     Changing one thing at a time shows you what worked.
-                    Starting over is often faster than correcting a long chat,
-                    because earlier mistakes stay in the conversation.
+                    Starting over often works better than correcting a long
+                    chat, because earlier mistakes stay in the conversation.
                 `,
                 ask: 'How do you usually respond to a weak first answer?',
             },

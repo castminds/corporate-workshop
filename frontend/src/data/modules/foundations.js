@@ -81,8 +81,8 @@ export const foundations = {
                     Give each risk one sentence and one example from the
                     group’s own work if you have it. NIST, the U.S. standards
                     agency, calls hallucination “confabulation.” Overreliance
-                    deserves the most time, because it grows as the tool gets
-                    better.
+                    deserves the most time, because it can grow as the tool
+                    gets better.
                 `,
                 ask: 'Which one would be hardest to notice in your job?',
             },

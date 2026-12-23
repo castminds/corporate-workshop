@@ -10,7 +10,7 @@ export const planning = {
         `,
         problem: `
             Deciding what to do first takes energy, and it happens again every
-            morning. A long list with no order makes starting harder.
+            morning. A long list with no order does not show where to start.
         `,
         notes: {
             ask: 'What usually decides the first thing you do in a day?',

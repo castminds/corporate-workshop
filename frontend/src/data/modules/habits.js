@@ -9,8 +9,8 @@ export const habits = {
             know whether each one helped.
         `,
         problem: `
-            Workshops fade quickly. Without a specific task and a date, most
-            people return to how they worked before.
+            It is easy to leave a workshop and go back to working as before.
+            Choosing a task and a date makes a change more likely.
         `,
         notes: {
             say: `

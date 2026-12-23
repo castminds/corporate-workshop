@@ -152,6 +152,8 @@ export const personalization = {
                 watch: `
                     Setting names change often. Open the approved tool before
                     the session and confirm where these settings are today.
+                    In December 2026, Google said Gemini’s instructions and
+                    memory needed a personal account, not a work one.
                 `,
             },
         },
