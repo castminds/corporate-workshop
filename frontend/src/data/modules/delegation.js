@@ -135,10 +135,10 @@ export const delegation = {
             notes: {
                 ask: 'What else is unclear in these two messages?',
                 say: `
-                    The first message gives no time zone, and it overlaps a
-                    team sync on the practice calendar. Asking the assistant to check with you makes it more
-                    likely, not certain. That is why the draft still comes to
-                    you before it is saved.
+                    The first message gives no time zone, and it overlaps a team
+                    sync on the practice calendar. Asking the assistant to check
+                    with you makes it more likely, not certain. That is why the
+                    draft still comes to you before it is saved.
                 `,
             },
         },
