@@ -25,6 +25,10 @@ body {
   background: var(--white);
 }
 
+main {
+  height: 100%;
+}
+
 .reveal {
   color: var(--ink);
   font-family: "Inter", Arial, sans-serif;

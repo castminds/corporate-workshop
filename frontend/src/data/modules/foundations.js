@@ -138,9 +138,9 @@ export const foundations = {
                 ask: 'What is still unclear about our own rules?',
                 watch: `
                     Questions nobody can answer. Write them down for the
-                    sponsor. Also, some companies approve a tool for internal documents, or
-                    even for customer records. If yours does, move those items
-                    before the session.
+                    sponsor. Also, some companies approve a tool for internal
+                    documents, or even for customer records. If yours does,
+                    move those items before the session.
                 `,
             },
         },

@@ -82,9 +82,10 @@ export const delegation = {
                 say: `
                     The pattern has four parts: source, action, constraints,
                     and confirmation. Read the weak version first and ask the
-                    room to list what is missing. You are looking for sender, subject, dates to
-                    search, time zone, duration, attendees, which calendar,
-                    and a look at the draft before it is saved.
+                    room to list what is missing. You are looking for sender,
+                    subject, dates to search, time zone, duration, attendees,
+                    which calendar, and a look at the draft before it is
+                    saved.
                 `,
                 ask: 'Which missing detail would cause the biggest problem?',
                 watch: `

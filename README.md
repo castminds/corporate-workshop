@@ -1,18 +1,57 @@
-# CAST Minds Professional Development
+# AI Assistants at Work
 
-A portfolio site for corporate training and AI education. It offers a downloadable 90-minute workshop, **Working with AI, Keeping Your Judgment**, and an interactive exercise taken from it.
+A workshop that teaches non-technical employees to use AI assistants in daily work: what to keep out, how to ask, how to check, and what to leave to a person. It includes a slide deck, printable handouts, a facilitator guide, and an evaluation plan.
 
-![Opening of the site with the headline "AI training that teaches people to check the answer"](docs/website.png)
+Created by Carli Cast, CAST Minds.
+
+![Six slides from the deck: the cover, a module opener, a data-sorting slide, an exercise, a prompt comparison, and the 30-day plan](docs/slides.png)
 
 ## At a glance
 
 | | |
 | --- | --- |
-| **Audience** | Workplace teams with no technical background, and the people who plan their training |
-| **Deck** | 16 editable slides with timed facilitator notes, in PowerPoint and PDF |
-| **Exercise** | Compare an AI summary with its source and mark what does not hold up |
-| **Privacy** | No cookies, analytics, or sign-up. Exercise answers stay in the browser |
-| **Built with** | HTML, CSS, and JavaScript, with no build step |
+| **Audience** | Employees in any role, with no technical background |
+| **Length** | 90 minutes with the core slides, or a half day with the appendix |
+| **Slides** | 54: 35 core and 19 in the appendix |
+| **Practice** | 47 of the 90 minutes, across nine exercises that also work on paper |
+| **Works with** | Any approved assistant. Sidebars mention Microsoft Copilot, Google Gemini, and ChatGPT |
+| **Privacy** | No accounts, cookies, analytics, or stored answers |
+
+## Learning outcomes
+
+After the workshop, people can:
+
+1. Explain why a fluent answer can be wrong, and sort information before entering it
+2. Write a role profile that fits their work
+3. Write a prompt that leaves little to guess
+4. Check a draft against its source
+5. Delegate a small email or calendar task and review it before anything is saved
+6. Build a reusable daily brief
+7. Turn meeting notes into actions with owners and dates
+8. Choose a technique, and know when to stop
+9. Start a 30-day plan with one task and a visible measure
+
+## Slide count by module
+
+| Section | Core | Appendix | Total | Core minutes |
+| --- | --- | --- | --- | --- |
+| Opening | 2 | 0 | 2 | 3 |
+| 1. What AI is and isn't | 5 | 2 | 7 | 14 |
+| 2. Personalization | 3 | 2 | 5 | 8 |
+| 3. Prompts | 4 | 2 | 6 | 12 |
+| 4. Verifying output | 3 | 2 | 5 | 10 |
+| 5. Email and calendar | 5 | 2 | 7 | 14 |
+| 6. Your day and week | 3 | 2 | 5 | 6 |
+| 7. Meetings | 3 | 2 | 5 | 6 |
+| 8. Tips and failure modes | 3 | 2 | 5 | 5 |
+| 9. Your 30-day plan | 3 | 2 | 5 | 7 |
+| Recap | 1 | 0 | 1 | 5 |
+| Appendix divider | 0 | 1 | 1 | 0 |
+| **Total** | **35** | **19** | **54** | **90** |
+
+Each module has an opener with its objective and problem, one to three teaching slides, and an exercise. Its appendix holds one deeper slide and the common mistakes. Every slide has a `data-tier` of `core` or `appendix`.
+
+After you add or remove a slide, run `node tools/count_slides.mjs` (Node 22 or later) and paste the result here.
 
 ## Run it locally
 
@@ -20,45 +59,105 @@ A portfolio site for corporate training and AI education. It offers a downloadab
 python3 -m http.server 8080 --directory frontend
 ```
 
-Open [localhost:8080](http://localhost:8080).
+Open [localhost:8080](http://localhost:8080). The pages use JavaScript modules, so opening the files directly will not work.
+
+| Key | Action |
+| --- | --- |
+| Arrow keys | Next and previous slide |
+| Esc or O | Overview |
+| S | Speaker notes with timing |
+| F | Full screen |
+
+## Print to PDF
+
+A PDF of the slides is in `frontend/downloads/`. To make a new one after editing:
+
+1. Open `deck.html?print-pdf` in Chrome or Edge.
+2. Print, and choose **Save as PDF**.
+3. Set margins to **None** and turn on **Background graphics**.
+4. Replace `frontend/downloads/ai-assistants-at-work.pdf`.
+
+Links to handouts will point to the address you printed from, so print from the published site. Handouts print from their own pages with normal settings.
+
+## Deploy to Netlify
+
+1. In Netlify, choose **Add new project**, then import the GitHub repository.
+2. Leave the build command empty and set the publish directory to `frontend`. `netlify.toml` already contains both.
+3. Do not add environment variables. None are needed.
+4. Before you share the address, check the project's access settings. A new site may be visible to anyone with the link.
+
+## Customize it for a client
+
+| Change | Where |
+| --- | --- |
+| Company policy, approved tools, and contact | "Your policy" in `frontend/src/data/modules/foundations.js` |
+| Slide text, timing, and speaker notes | `frontend/src/data/modules/`, one file per module |
+| Cover, opening, and recap | `frontend/src/data/frame.js` |
+| Tool sidebars | `tools` in `personalization.js` and `delegation.js` |
+| Colors and type | `:root` in `frontend/src/assets/styles/deck.css` and `main.css`, and `screenColors` in `deckSections.js` |
+| Handouts | Markdown files in `frontend/handouts/`, then run the command below |
+
+```bash
+pip install markdown
+```
+
+```bash
+python3 tools/build_handouts.py
+```
+
+Before you publish, check for contact details, access keys, tracking links, and broken links:
+
+```bash
+python3 tools/check_content.py
+```
 
 ## Project structure
 
 ```text
-frontend/               Website published by Netlify
-  index.html
-  downloads/            Workshop deck in PowerPoint and PDF
+frontend/               Everything Netlify publishes
+  index.html            Home page
+  deck.html             Slide deck
+  downloads/            PDF of the slides
+  handouts/             Nine handouts, each in Markdown and HTML
   src/
-    assets/             Font, slide previews, images, and styles
-    components/         Practice exercise and slide preview controls
-    data/               Sentences and feedback for the exercise
-    main.js
-docs/                   README image
+    assets/             Font, icon, and styles
+    components/         Slide layouts, module list, and practice exercise
+    data/               All slide content, one file per module
+    pages/              Script for each page
+    utils/              Timing and slide counts
+  vendor/reveal/        Reveal.js 6.0.2, unmodified
+tools/                  Handout builder, slide counter, and content checks
+FACILITATOR.md          Agendas, room setup, and discussion questions
+EVALUATION.md           Rubric, surveys, and knowledge check
+SOURCES.md              Sources, and claims that still need one
 ```
 
-## Update the deck
+## Decisions
 
-1. Edit `frontend/downloads/working-with-ai-workshop.pptx`.
-2. Export it as a PDF with the same file name.
-3. Export the slides as images, convert them to WebP at 1280 by 720, and replace the files in `frontend/src/assets/images/slides/`.
-4. If a slide title changes, update its `alt` text in `frontend/index.html`.
-5. If slide 10 or 11 changes, make the same change in `frontend/src/data/summaryClaims.js`.
+- **No build step.** The site is plain HTML, CSS, and JavaScript, so it can be edited and published without installing anything.
+- **No empty folders.** Folders such as `api`, `hooks`, `redux`, and `context` belong to larger React apps. This site has no server or shared state.
+- **Everything published is in `frontend`.** That includes the handouts and Reveal.js, so the guides and tools stay out of the public site.
+- **Mistakes are in the appendix.** This protects practice time in 90 minutes. Each exercise slide links to them.
+- **Yellow means practice.** Black opens a module, and gray marks common mistakes. Each slide also says what it is in words.
+- **No slide animation beyond a short fade.** It turns off for people who prefer reduced motion.
 
-## Learning design
+## Sources and limitations
 
-| Skill | Practice | Evidence of learning |
-| --- | --- | --- |
-| Predict where a tool may mislead | Sort a real task by how easily it can be checked | A placement with a reason |
-| Brief the tool | Rewrite a vague request and trade with a partner | A brief the partner can act on |
-| Check the answer | Mark up a summary against its source | Unsupported claims found and explained |
-| Decide what stays out and who is responsible | Sort information and match review to the stakes | One task, one check, and one owner |
+[SOURCES.md](SOURCES.md) lists supported claims and every claim that still needs a primary source. The slides contain no research statistics.
 
-The exercise includes two sentences that are correct. Marking everything is therefore not a safe strategy, and learners have to confirm claims as well as doubt them.
+- The workshop has not yet been evaluated with participants. Timings are planned, not measured.
+- It is general education, not legal, security, medical, or HR advice. Company policy takes priority.
+- AI tools change quickly. Confirm product details in the vendor's documentation before each session.
+- The same prompt can produce different results, so exercise outputs will vary.
+- All people, companies, messages, and results in the exercises are invented.
 
-## Sources
+## License
 
-- Dell'Acqua, F., et al. (2023). *Navigating the Jagged Technological Frontier*. Harvard Business School Working Paper 24-013. Later published in *Organization Science*. [doi.org/10.1287/orsc.2025.21838](https://doi.org/10.1287/orsc.2025.21838)
-- Lee, H.-P., et al. (2025). *The Impact of Generative AI on Critical Thinking*. CHI '25. [doi.org/10.1145/3706598.3713778](https://doi.org/10.1145/3706598.3713778)
-- National Institute of Standards and Technology. (2024). *Generative Artificial Intelligence Profile*. NIST AI 600-1. [doi.org/10.6028/NIST.AI.600-1](https://doi.org/10.6028/NIST.AI.600-1)
+| Covers | License |
+| --- | --- |
+| Code: HTML structure, CSS, JavaScript, and Python | MIT, in [LICENSE](LICENSE) |
+| Content: slide text, speaker notes, handouts, and guides | CC BY 4.0, in [LICENSE-CONTENT](LICENSE-CONTENT) |
+| Reveal.js | MIT, in `frontend/vendor/reveal/LICENSE` |
+| Inter font | SIL Open Font License, in `frontend/src/assets/fonts/LICENSE.txt` |
 
-The site font is Inter, used under the SIL Open Font License in `frontend/src/assets/fonts/LICENSE.txt`.
+The split lets others reuse the code freely, and reuse the teaching material with credit to the author. Slide text sits inside JavaScript files. The wording there is content, and the code around it is MIT.
