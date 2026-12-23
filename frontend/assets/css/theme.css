@@ -47,6 +47,12 @@
   --pop: #14a44d;
   --gold: #f2a900;
   --practice-bg: #ffd83d;
+  --hero-bg: #ffd83d;
+  --accent-tint: color-mix(in srgb, var(--pop) 12%, var(--surface));
+  --warn-tint: color-mix(in srgb, var(--gold) 14%, var(--surface));
+  --danger-tint: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  --success-tint: color-mix(in srgb, var(--pop) 12%, var(--surface));
+  --highlight-tint: color-mix(in srgb, var(--highlight) 24%, var(--surface));
 
   /* Filled areas: buttons, the cover, and module openers */
   --on-primary: #ffffff;
@@ -57,7 +63,8 @@
   --divider-focus: #ffd83d;
 }
 
-/* Dark theme. Printing always uses the light theme. */
+/* Dark theme. Surfaces stay neutral, and yellow marks what matters. Printing
+   always uses the light theme. */
 @media screen {
   [data-theme="dark"] {
     color-scheme: dark;
@@ -66,7 +73,7 @@
     --surface-alt: #2b2b2b;
     --text: #f5f5f2;
     --text-muted: #c2c2bd;
-    --primary: #ffffff;
+    --primary: #ffd83d;
     --accent: #5fdc8f;
     --warn: #ffc83d;
     --danger: #ff9d91;
@@ -74,23 +81,19 @@
     --border: #454545;
     --focus: #ffd83d;
     --pop: #2fc46b;
-    --practice-bg: #3a3000;
+    --practice-bg: #161616;
+    --hero-bg: #000000;
+    --accent-tint: #2b2b2b;
+    --warn-tint: #2b2b2b;
+    --danger-tint: #2b2b2b;
+    --success-tint: #2b2b2b;
+    --highlight-tint: #2b2b2b;
     --on-primary: #161616;
     --divider-bg: #000000;
   }
 }
 
-/* Tints follow the colors above, so they never need editing. */
-:root,
-[data-theme] {
-  --accent-tint: color-mix(in srgb, var(--pop) 12%, var(--surface));
-  --warn-tint: color-mix(in srgb, var(--gold) 14%, var(--surface));
-  --danger-tint: color-mix(in srgb, var(--danger) 9%, var(--surface));
-  --success-tint: color-mix(in srgb, var(--pop) 12%, var(--surface));
-  --highlight-tint: color-mix(in srgb, var(--highlight) 24%, var(--surface));
-}
-
-/* Type, spacing, and shape */
+/* Type and spacing */
 :root {
   --font-heading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -117,7 +120,6 @@
   --space-6: 48px;
   --space-8: 64px;
 
-  --radius: 12px;
   --shadow: 0 2px 12px rgb(22 22 22 / 10%);
   --motion: 200ms ease-out;
 }
@@ -132,7 +134,7 @@ body {
 
 h1,
 h2 {
-  color: var(--primary);
+  color: var(--text);
   font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: var(--tracking-title);
@@ -182,8 +184,8 @@ a:hover {
 .diagram {
   fill: none;
   stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
   stroke-width: 2;
 }
 
@@ -191,7 +193,7 @@ a:hover {
   display: block;
   max-width: 100%;
   height: auto;
-  color: var(--primary);
+  color: var(--text);
 }
 
 .diagram .shape {
@@ -229,7 +231,6 @@ a:hover {
 .theme-toggle {
   display: inline-block;
   border: 2px solid var(--primary);
-  border-radius: 8px;
   background: var(--primary);
   color: var(--on-primary);
   cursor: pointer;
@@ -241,11 +242,20 @@ a:hover {
   text-decoration: none;
 }
 
-.copy-button,
-.theme-toggle {
+.copy-button {
   background: var(--surface);
   color: var(--primary);
   padding: 0.35em 0.8em;
+}
+
+/* Small on purpose. 24px is the minimum size for a target. */
+.theme-toggle {
+  border: 1px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 8px;
 }
 
 .button:hover,
@@ -258,7 +268,6 @@ a:hover {
 .card {
   box-sizing: border-box;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--surface);
   padding: var(--space-3);
 }
@@ -272,7 +281,6 @@ a:hover {
   box-sizing: border-box;
   border: 1px solid var(--border);
   border-left: 8px solid var(--tone-edge);
-  border-radius: var(--radius);
   background: var(--tone-tint);
   break-inside: avoid;
   color: var(--text);
@@ -326,7 +334,6 @@ a:hover {
 .prompt-block {
   box-sizing: border-box;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--surface-alt);
   break-inside: avoid;
   color: var(--text);
@@ -390,7 +397,6 @@ a:hover {
 .mock {
   box-sizing: border-box;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--surface);
   break-inside: avoid;
   box-shadow: var(--shadow);

@@ -24,6 +24,7 @@ function gradeClaim(item, claim, chosenButton) {
         button.disabled = true;
     });
     chosenButton.classList.add('is-chosen');
+    item.classList.add(isRight ? 'is-right' : 'is-wrong');
     item.querySelector('.claim-feedback').innerHTML = `
         ${renderIcon(isRight ? 'strong' : 'weak')}
         <strong>${isRight ? 'Correct.' : 'Not quite.'}</strong>
@@ -35,14 +36,21 @@ function gradeClaim(item, claim, chosenButton) {
 export function setUpPractice(section) {
     const list = section.querySelector('#claims');
     const result = section.querySelector('#result');
+    const progress = section.querySelector('#progress');
     const resetButton = section.querySelector('#reset');
     let grades = [];
+
+    function showProgress() {
+        progress.textContent =
+            `${grades.length} of ${summaryClaims.length} answered`;
+    }
 
     function start() {
         grades = [];
         list.innerHTML = summaryClaims.map(renderClaim).join('');
         result.textContent = '';
         resetButton.hidden = true;
+        showProgress();
     }
 
     list.addEventListener('click', event => {
@@ -53,6 +61,7 @@ export function setUpPractice(section) {
         const item = button.closest('li');
         const index = [...list.children].indexOf(item);
         grades.push(gradeClaim(item, summaryClaims[index], button));
+        showProgress();
 
         // Show the score once every sentence has an answer.
         if (grades.length === summaryClaims.length) {

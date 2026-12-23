@@ -18,7 +18,7 @@ CONTROL_MINIMUM = 3.0
 SURFACES = ["bg", "surface", "surface-alt"]
 TINTS = [
     "accent-tint", "warn-tint", "danger-tint", "success-tint",
-    "highlight-tint", "practice-bg",
+    "highlight-tint", "practice-bg", "hero-bg",
 ]
 TONES = ["accent", "warn", "danger", "success"]
 
@@ -38,6 +38,7 @@ def list_pairs():
     pairs += [
         ("on-primary", "primary", TEXT_MINIMUM),
         ("on-highlight", "highlight", TEXT_MINIMUM),
+        ("highlight", "divider-bg", TEXT_MINIMUM),
         ("divider-text", "divider-bg", TEXT_MINIMUM),
         ("divider-accent", "divider-bg", TEXT_MINIMUM),
         ("divider-muted", "divider-bg", TEXT_MINIMUM),
@@ -121,9 +122,8 @@ def check_theme(name, tokens):
 def main():
     """Check both themes and return the total number of failures."""
     css = THEME.read_text(encoding="utf-8")
-    tints = read_block(css, ":root,\n[data-theme]")
-    light = read_block(css, '[data-theme="light"]') | tints
-    dark = light | read_block(css, '[data-theme="dark"]') | tints
+    light = read_block(css, '[data-theme="light"]')
+    dark = light | read_block(css, '[data-theme="dark"]')
     return check_theme("Light", light) + check_theme("Dark", dark)
 
 

@@ -96,7 +96,8 @@ Links to handouts will point to the address you printed from, so print from the 
 | Cover, opening, and recap | `frontend/src/data/frame.js` |
 | Tool sidebars | `tools` in `personalization.js` and `delegation.js` |
 | Colors and type | `frontend/assets/css/theme.css`, following [DESIGN.md](DESIGN.md) |
-| Favicon and link preview image | `frontend/assets/images/`, which hold their own copies of the colors |
+| Logo | `logo-black.svg` for the light theme and `logo-white.svg` for the dark theme, in `frontend/assets/images/` |
+| Favicon, slide preview, and link preview image | `frontend/assets/images/`, which hold their own copies of the colors |
 | Address of the link preview image | `og:image` in `index.html` and `deck.html` |
 | Handouts | Markdown files in `frontend/handouts/`, then run the command below |
 
@@ -123,8 +124,8 @@ python3 scripts/check-contrast.py
 The script reads `theme.css` and tests every text, control, and background pairing in both themes. Normal text needs 4.5:1, and focus rings need 3:1. It exits with an error if any pairing fails. Current output:
 
 ```text
-Light: 59 of 59 pairs pass. Lowest text contrast is 4.76:1, --accent on --accent-tint.
-Dark: 59 of 59 pairs pass. Lowest text contrast is 4.72:1, --text-muted on --highlight-tint.
+Light: 64 of 64 pairs pass. Lowest text contrast is 4.76:1, --accent on --accent-tint.
+Dark: 64 of 64 pairs pass. Lowest text contrast is 7.07:1, --danger on --danger-tint.
 ```
 
 Bright yellow, green, and gold are used only as fills. Text on them is black, and green or gold labels use a darker shade.
@@ -140,11 +141,11 @@ frontend/               Everything Netlify publishes
     css/theme.css       All colors, type, and components
     css/                Layout for each kind of page
     fonts/              The Inter font and its license
-    images/             Favicon and link preview image
+    images/             Logos, favicon, slide preview, and link preview image
   downloads/            PDF of the slides
   handouts/             Nine handouts, each in Markdown and HTML
   src/
-    components/         Slide layouts, callouts, prompts, and diagrams
+    components/         Slide layouts, diagrams, menu, and time chart
     data/               All slide content, one file per module
     pages/              Script for each page
     utils/              Timing and slide counts
@@ -164,7 +165,7 @@ SOURCES.md              Sources, and claims that still need one
 - **Everything published is in `frontend`.** That includes the handouts and Reveal.js, so the guides and scripts stay out of the public site.
 - **Mistakes are in the appendix.** This protects practice time in 90 minutes. Each exercise slide links to them.
 - **One theme file.** Slides, handouts, and the home page share `theme.css`. Files served to visitors sit in `frontend/assets`, because Netlify publishes only `frontend`.
-- **Yellow means practice.** Black opens a module, and gray marks common mistakes. Each slide also says what it is in words.
+- **Yellow means practice.** Black opens a module, and gray marks common mistakes. In the dark theme, a yellow bar marks practice. Each slide also says what it is in words.
 - **Short fades only.** They turn off for people who prefer reduced motion, and every step then shows at once.
 - **No typing effect.** The design brief allowed one. Showing prompts in steps already does that job with less movement.
 

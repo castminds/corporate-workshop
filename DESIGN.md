@@ -13,7 +13,8 @@ The design is bright and direct, and still suits a corporate room. Black text on
 | `--bg`, `--surface`, `--surface-alt` | Page, cards, and prompt blocks |
 | `--text`, `--text-muted` | Main and secondary text |
 | `--primary` | Headings, links, and buttons |
-| `--highlight`, `--practice-bg` | Yellow fills for exercises, step numbers, and the top of the home page |
+| `--highlight` | Yellow fills for exercises, step numbers, and practice time |
+| `--practice-bg`, `--hero-bg` | Exercise slides and the top of the home page. Yellow in the light theme, black in the dark theme |
 | `--pop` | Bright green fills for charts, strong examples, and progress |
 | `--gold` | The bar on caution callouts |
 | `--accent` | Green text for examples |
@@ -28,6 +29,14 @@ The design is bright and direct, and still suits a corporate room. Black text on
 
 Color never carries meaning alone. Every callout also has a label and its own icon shape.
 
+## Shape and layout
+
+- Corners are square everywhere: buttons, cards, diagrams, and images.
+- The dark theme uses only black and charcoal surfaces. Yellow marks buttons, links, and exercises, so panels are never tinted.
+- The menu stays in view and underlines the current section.
+- A module row or handout card is one large link, so it is easy to select.
+- Every target is at least 24px high.
+
 ## Type
 
 | Use | Font |
@@ -40,12 +49,12 @@ Slide titles are at least 44px, body text at least 24px, and captions at least 1
 ## Re-skin it for a client
 
 1. Open `frontend/assets/css/theme.css`.
-2. Change the colors under **Light theme** and **Dark theme**. Use six-digit hex values. The tinted backgrounds update on their own.
+2. Change the colors under **Light theme** and **Dark theme**. Use six-digit hex values. In the light theme, the tinted backgrounds update on their own.
 3. To change a font, add its WOFF2 files and license to `frontend/assets/fonts/`. Then edit the `@font-face` rules and the `--font-` values. If you rename a preloaded font file, update the `preload` links in the HTML pages.
 4. Run `python3 scripts/check-contrast.py`. If a pairing fails, darken the color in the light theme or lighten it in the dark theme.
 5. Review `design-system.html`, then make a new PDF of the slides.
 
-The favicon and link preview image are separate files, so replace them by hand.
+The logos, favicon, and link preview image are separate files, so replace them by hand.
 
 ## Motion
 

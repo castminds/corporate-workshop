@@ -50,7 +50,9 @@ const deck = new Reveal({
 deck.initialize();
 
 setUpCopyButtons();
-const switchTheme = setUpThemeToggle(document.querySelector('.theme-toggle'));
+const switchTheme = setUpThemeToggle(
+    document.querySelector('button.theme-toggle')
+);
 deck.addKeyBinding(
     { keyCode: 84, key: 'T', description: 'Switch theme' },
     switchTheme,

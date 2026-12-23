@@ -16,13 +16,13 @@ function renderArrow(startX, startY, endX, endY) {
             M${wings[0]}L${endX} ${endY}L${wings[1]}"/>`;
 }
 
-/** Draw a rounded box with a title and up to two lines of detail. */
+/** Draw a box with a title and up to two lines of detail. */
 function renderBox({ x, y, width, height, title, lines = [], tone = '' }) {
     const details = lines.map((line, index) => `
         <text x="${x + 20}" y="${y + 76 + index * 32}">${line}</text>`);
     return `
         <rect class="shape ${tone}" x="${x}" y="${y}" width="${width}"
-            height="${height}" rx="12"/>
+            height="${height}"/>
         <text class="title" x="${x + 20}" y="${y + 38}">${title}</text>
         ${details.join('')}`;
 }
@@ -129,7 +129,7 @@ function drawWeekGrid() {
             const height = rows * 56 - 6;
             const block = `
                 <rect class="shape ${tones[name] ?? ''}" x="${x}" y="${y}"
-                    width="82" height="${height}" rx="8"/>
+                    width="82" height="${height}"/>
                 <text class="small" x="${x + 10}" y="${y + 33}">${name}</text>`;
             y += height + 6;
             return block;

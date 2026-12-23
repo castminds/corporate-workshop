@@ -48,38 +48,70 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="#main">CAST Minds Professional Development</a>
-      <nav aria-label="Main">
+      <a class="brand" href="#main">
+        <img
+          class="logo-black"
+          src="assets/images/logo-black.svg"
+          alt="CAST Minds"
+          width="155"
+          height="28"
+        />
+        <img
+          class="logo-white"
+          src="assets/images/logo-white.svg"
+          alt="CAST Minds"
+          width="155"
+          height="28"
+        />
+      </a>
+      <nav class="site-nav" aria-label="Main">
         <a href="#modules">Modules</a>
-        <a href="#handouts">Handouts</a>
         <a href="#practice">Practice</a>
-        <button class="theme-toggle" type="button">Dark theme</button>
+        <a href="#handouts">Handouts</a>
+        <a href="#present">Present</a>
       </nav>
+      <button class="theme-toggle" type="button">Dark theme</button>
     </header>
 
     <main id="main">
-      <section class="section hero">
-        <h1>AI Assistants at Work</h1>
-        <p class="lead">
-          A workshop that helps teams use AI tools well to work more
-          efficiently and live more intentionally.
-        </p>
-        <div class="actions">
-          <a class="button" href="deck.html">Open the slides</a>
-          <a href="downloads/ai-assistants-at-work.pdf" download
-            >Download the PDF</a
-          >
+      <section class="section hero hero-split">
+        <div class="hero-text">
+          <h1>AI Assistants at Work</h1>
+          <p class="lead">
+            A workshop that helps teams use AI tools well to work more
+            efficiently and live more intentionally.
+          </p>
+          <div class="actions">
+            <a class="button" href="deck.html">Open the slides</a>
+            <a href="downloads/ai-assistants-at-work.pdf" download
+              >Download the PDF</a
+            >
+          </div>
+          <ul class="facts">
+            <li>90 minutes</li>
+            <li>9 modules</li>
+            <li>No technical background needed</li>
+          </ul>
         </div>
+        <a class="slide-preview" href="deck.html#/2/3">
+          <img
+            src="assets/images/slide-preview.webp"
+            alt="Preview of a slide: Sort information before you paste it"
+            width="1280"
+            height="720"
+          />
+        </a>
       </section>
 
       <section id="modules" class="section" aria-labelledby="modules-title">
         <div class="intro">
           <h2 id="modules-title">Nine modules, 90 minutes</h2>
-          <p class="lead" id="deck-summary">
-            More than half the time is practice. An appendix holds deeper
-            slides and common mistakes for each module.
+          <p class="lead">
+            More than half the time is practice. Choose a module to open its
+            slides.
           </p>
         </div>
+        <figure id="time-chart" class="time-chart"></figure>
         <ol id="module-list" class="module-list"></ol>
         <noscript>
           <p>
@@ -87,69 +119,9 @@
             <a href="downloads/ai-assistants-at-work.pdf">PDF</a>.
           </p>
         </noscript>
-        <div class="keys">
-          <h3>Present with the keyboard</h3>
-          <dl>
-            <div><dt>Next, previous</dt><dd>Arrow keys</dd></div>
-            <div><dt>Overview</dt><dd>Esc or O</dd></div>
-            <div><dt>Speaker notes</dt><dd>S</dd></div>
-            <div><dt>Full screen</dt><dd>F</dd></div>
-            <div><dt>Light or dark</dt><dd>T</dd></div>
-          </dl>
-        </div>
       </section>
 
-      <section id="handouts" class="section section-quiet handouts" aria-labelledby="handouts-title">
-        <div class="intro">
-          <h2 id="handouts-title">Handouts to print or copy</h2>
-        </div>
-        <ul>
-          <li>
-            <a href="handouts/prompt-framework.html">Prompt framework</a>
-            <span>Six parts of a useful prompt, on one page</span>
-          </li>
-          <li>
-            <a href="handouts/role-profile-template.html"
-              >Role profile template</a
-            >
-            <span>Tell an assistant how you work</span>
-          </li>
-          <li>
-            <a href="handouts/verification-checklist.html"
-              >Verification checklist</a
-            >
-            <span>Seven checks before you send, on one page</span>
-          </li>
-          <li>
-            <a href="handouts/delegation-pattern-card.html"
-              >Delegation pattern card</a
-            >
-            <span>Email and calendar tasks, reviewed before saving</span>
-          </li>
-          <li>
-            <a href="handouts/prompt-library.html">Prompt library</a>
-            <span>Twenty prompts, grouped by workflow</span>
-          </li>
-          <li>
-            <a href="handouts/role-tracks.html">Role tracks</a>
-            <span>First tasks for five kinds of work</span>
-          </li>
-          <li>
-            <a href="handouts/30-day-habit-plan.html">30-day habit plan</a>
-            <span>One change each week</span>
-          </li>
-          <li>
-            <a href="handouts/practice-materials.html">Practice materials</a>
-            <span>Invented emails, notes, and drafts for the exercises</span>
-          </li>
-          <li>
-            <a href="handouts/answer-key.html">Answer key</a>
-            <span>For facilitators, or after you finish</span>
-          </li>
-        </ul>
-      </section>
-
-      <section id="practice" class="section" aria-labelledby="practice-title">
+      <section id="practice" class="section section-quiet" aria-labelledby="practice-title">
         <div class="intro">
           <h2 id="practice-title">Try it: catch the AI’s mistakes</h2>
           <p class="lead">
@@ -178,7 +150,10 @@
             <p class="quiet">This example is made up for practice.</p>
           </div>
           <div>
-            <h3>What the AI wrote</h3>
+            <div class="exercise-head">
+              <h3>What the AI wrote</h3>
+              <p id="progress" class="quiet"></p>
+            </div>
             <p>Compare each sentence with the notes, then choose an answer.</p>
             <ol id="claims" class="claims"></ol>
             <p id="result" aria-live="polite"></p>
@@ -187,6 +162,93 @@
             </button>
           </div>
         </div>
+      </section>
+
+      <section id="handouts" class="section" aria-labelledby="handouts-title">
+        <div class="intro">
+          <h2 id="handouts-title">Handouts to print or copy</h2>
+        </div>
+        <div class="handout-group">
+          <div>
+            <h3>Print for the session</h3>
+            <p class="quiet">One set for each person.</p>
+          </div>
+          <ul class="card-list">
+            <li>
+              <h4><a href="handouts/practice-materials.html">Practice materials</a></h4>
+              <p>Invented emails, notes, and drafts for the exercises</p>
+            </li>
+            <li>
+              <h4><a href="handouts/role-profile-template.html">Role profile template</a></h4>
+              <p>Tell an assistant how you work</p>
+            </li>
+            <li>
+              <h4><a href="handouts/verification-checklist.html">Verification checklist</a></h4>
+              <p>Seven checks before you send, on one page</p>
+            </li>
+            <li>
+              <h4><a href="handouts/delegation-pattern-card.html">Delegation pattern card</a></h4>
+              <p>Email and calendar tasks, reviewed before saving</p>
+            </li>
+            <li>
+              <h4><a href="handouts/30-day-habit-plan.html">30-day habit plan</a></h4>
+              <p>One change each week</p>
+            </li>
+          </ul>
+        </div>
+        <div class="handout-group">
+          <div>
+            <h3>Keep for later</h3>
+            <p class="quiet">Useful back at work.</p>
+          </div>
+          <ul class="card-list">
+            <li>
+              <h4><a href="handouts/prompt-framework.html">Prompt framework</a></h4>
+              <p>Six parts of a useful prompt, on one page</p>
+            </li>
+            <li>
+              <h4><a href="handouts/prompt-library.html">Prompt library</a></h4>
+              <p>Twenty prompts, grouped by workflow</p>
+            </li>
+            <li>
+              <h4><a href="handouts/role-tracks.html">Role tracks</a></h4>
+              <p>First tasks for five kinds of work</p>
+            </li>
+          </ul>
+        </div>
+        <div class="handout-group">
+          <div>
+            <h3>For facilitators</h3>
+            <p class="quiet">Open it after the exercises.</p>
+          </div>
+          <ul class="card-list">
+            <li>
+              <h4><a href="handouts/answer-key.html">Answer key</a></h4>
+              <p>Answers for Parts A to G of the practice materials</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="present" class="section section-quiet" aria-labelledby="present-title">
+        <div class="intro">
+          <h2 id="present-title">Present the workshop</h2>
+          <p class="lead">
+            Open the slides in a browser and use these keys. Speaker notes
+            include timing for every slide.
+          </p>
+        </div>
+        <dl class="keys">
+          <div>
+            <dt>Next or previous</dt>
+            <dd><kbd>Right</kbd> <kbd>Left</kbd></dd>
+          </div>
+          <div><dt>Speaker notes</dt><dd><kbd>S</kbd></dd></div>
+          <div><dt>Full screen</dt><dd><kbd>F</kbd></dd></div>
+          <div><dt>All slides</dt><dd><kbd>O</kbd></dd></div>
+          <div><dt>Light or dark</dt><dd><kbd>T</kbd></dd></div>
+        </dl>
+        <a class="button" href="deck.html">Open the slides</a>
       </section>
     </main>
   </body>

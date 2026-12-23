@@ -275,7 +275,6 @@ main {
   width: 60px;
   height: 60px;
   margin-bottom: var(--space-2);
-  border-radius: var(--radius);
   background: var(--highlight);
   color: var(--on-highlight);
   content: counter(step);
@@ -327,14 +326,16 @@ main {
 .bars dd::before {
   width: calc(var(--share) * 1.8%);
   height: 40px;
-  border-radius: 4px;
   background: var(--pop);
   content: "";
 }
 
 /* Exercise and mistakes */
+/* The bar marks practice in the dark theme, where the slide is not yellow. */
 .slide-exercise .slide-body {
+  border-left: 20px solid var(--highlight);
   background: var(--practice-bg);
+  padding-left: 52px;
 }
 
 .slide-mistakes .slide-body {
@@ -393,11 +394,21 @@ main {
   font-size: 8px;
 }
 
-.deck-toggle {
+.deck-controls {
   position: fixed;
-  top: 16px;
+  top: 10px;
   right: 16px;
   z-index: 20;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.deck-controls a {
+  text-decoration: none;
+}
+
+.deck-controls a:hover {
+  text-decoration: underline;
 }
 
 .on-divider .reveal[class] .controls {
@@ -420,7 +431,7 @@ main {
 }
 
 /* Printing with ?print-pdf in the address */
-.reveal-print .deck-toggle,
+.reveal-print .deck-controls,
 .reveal-print .copy-button {
   display: none;
 }
@@ -436,7 +447,7 @@ main {
     size: landscape;
   }
 
-  .deck-toggle,
+  .deck-controls,
   .reveal .controls,
   .reveal .progress {
     display: none !important;

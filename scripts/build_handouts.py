@@ -26,8 +26,17 @@ PAGE = """<!doctype html>
   </head>
   <body>
     <nav aria-label="Handout">
+      <a class="brand" href="../index.html">
+        <img
+          src="../assets/images/logo-black.svg"
+          alt="CAST Minds"
+          width="155"
+          height="28"
+        />
+      </a>
       <a href="../index.html#handouts">All handouts</a>
       <a href="{name}.md">Markdown version</a>
+      <button class="button print-button" type="button">Print</button>
     </nav>
     <main>
 {body}

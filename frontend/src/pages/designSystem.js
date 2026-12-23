@@ -14,7 +14,8 @@ import { setUpThemeToggle } from '../components/themeToggle.js';
 const tokens = [
     'bg', 'surface', 'surface-alt', 'text', 'text-muted', 'primary',
     'accent', 'warn', 'danger', 'success', 'border', 'focus',
-    'highlight', 'on-highlight', 'pop', 'gold', 'practice-bg', 'on-primary',
+    'highlight', 'on-highlight', 'pop', 'gold', 'practice-bg', 'hero-bg',
+    'on-primary',
     'divider-bg', 'divider-text', 'divider-muted', 'divider-accent',
     'divider-focus', 'accent-tint', 'warn-tint', 'danger-tint',
     'success-tint', 'highlight-tint',

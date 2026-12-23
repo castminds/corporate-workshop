@@ -23,6 +23,8 @@ PATTERNS = {
     "phone number": r"\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b",
     "access key": r"\b(?:sk-|ghp_|github_pat_|AKIA|AIza|xox[bp]-)\w{8,}",
 }
+# Drawing coordinates in an SVG can look like phone numbers.
+COORDINATES = re.compile(r'\b(?:d|viewBox)="[MmLlHhVvCcSsQqTtAaZz\d\s.,-]*"')
 LINK = re.compile(r'(?:href|src)="([^"$]+)"|\]\(([^)]+)\)')
 
 
@@ -43,7 +45,7 @@ def find_patterns(path, text):
         f"{path.relative_to(ROOT)}:{number}: {name}"
         for number, line in enumerate(text.splitlines(), start=1)
         for name, pattern in PATTERNS.items()
-        if re.search(pattern, line)
+        if re.search(pattern, COORDINATES.sub("", line))
     ]
 
 

@@ -36,7 +36,6 @@
   width: 56px;
   height: 56px;
   border: 1px solid var(--text-muted);
-  border-radius: var(--radius);
 }
 
 .swatch code {
