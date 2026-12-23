@@ -83,7 +83,7 @@ p {
   gap: 0 var(--space-3);
   border-bottom: 1px solid var(--border);
   background: var(--bg);
-  padding-block: 12px;
+  padding-block: 0;
 }
 
 .site-nav {
@@ -96,6 +96,10 @@ p {
   justify-self: start;
 }
 
+.brand:hover {
+  background: none;
+}
+
 .brand img {
   display: block;
 }
@@ -106,20 +110,38 @@ p {
   display: none;
 }
 
+/* The weight never changes, so the menu does not shift. */
 .site-nav a {
-  border-bottom: 3px solid transparent;
-  color: var(--text);
-  padding-block: 8px 5px;
+  position: relative;
+  color: var(--text-muted);
+  padding-block: 20px;
   text-decoration: none;
 }
 
-.site-nav a:hover {
-  border-color: var(--border);
+.site-nav a::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--text);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion);
 }
 
+.site-nav a:hover,
 .site-nav a[aria-current] {
-  border-color: var(--highlight);
-  font-weight: 500;
+  background: none;
+  color: var(--text);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.site-nav a[aria-current]::after {
+  background: var(--highlight);
 }
 
 .section {
@@ -187,6 +209,7 @@ p {
 }
 
 .slide-preview:hover {
+  background: none;
   outline: 4px solid var(--text);
 }
 
@@ -275,7 +298,7 @@ p {
 .module-list li {
   position: relative;
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 6fr) 6.5rem;
+  grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 6fr) 6.5rem 20px;
   gap: var(--space-1) var(--space-3);
   align-items: baseline;
   border-top: 1px solid var(--border);
@@ -300,9 +323,40 @@ p {
 
 /* The link covers its whole row or card, so the target is easy to hit. */
 .module-list a,
-.card-list a {
+.module-list a:hover,
+.card-list a,
+.card-list a:hover {
+  background: none;
   color: var(--text);
+  font-weight: 600;
   text-decoration: none;
+}
+
+/* The arrow shows that a row or card opens something, even without a mouse. */
+.module-list li::after,
+.card-list li::after {
+  width: 20px;
+  height: 20px;
+  background: var(--text);
+  content: "";
+  mask: url("../images/arrow.svg") center / contain no-repeat;
+  transition: transform var(--motion);
+}
+
+.module-list li::after {
+  align-self: start;
+  margin-top: 4px;
+}
+
+.card-list li::after {
+  position: absolute;
+  top: 21px;
+  right: 16px;
+}
+
+.module-list li:hover::after,
+.card-list li:hover::after {
+  transform: translateX(4px);
 }
 
 .module-list a::after,
@@ -312,13 +366,14 @@ p {
   content: "";
 }
 
-.module-list li:hover {
-  background: var(--highlight-tint);
+.module-list li,
+.card-list li {
+  transition: background-color var(--motion), border-color var(--motion);
 }
 
-.module-list li:hover a,
-.card-list li:hover a {
-  text-decoration: underline;
+.module-list li:hover,
+.card-list li:hover {
+  background: var(--highlight-tint);
 }
 
 .module-list a:focus-visible,
@@ -357,7 +412,7 @@ p {
   position: relative;
   border: 1px solid var(--border);
   background: var(--surface);
-  padding: 20px;
+  padding: 20px 44px 20px 20px;
 }
 
 .card-list li:hover {
@@ -485,16 +540,19 @@ kbd {
 }
 
 .answers button {
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--primary);
+  padding: 8px 18px;
+  border: 1px solid var(--primary);
   background: var(--surface);
   color: var(--primary);
   cursor: pointer;
-  font: inherit;
+  font: 500 1rem / 1.5 var(--font-body);
+  transition: background-color var(--motion), color var(--motion);
 }
 
 .answers button:enabled:hover {
-  background: var(--highlight-tint);
+  border-color: var(--on-highlight);
+  background: var(--highlight);
+  color: var(--on-highlight);
 }
 
 .answers button:disabled {
@@ -536,6 +594,14 @@ kbd {
     gap: var(--space-1);
   }
 
+  .site-header .brand {
+    padding-block: 12px 4px;
+  }
+
+  .site-nav a {
+    padding-block: 10px;
+  }
+
   html {
     scroll-padding-top: 104px;
   }
@@ -560,8 +626,13 @@ kbd {
   }
 
   .module-list li {
-    grid-template-columns: 1.5rem minmax(0, 1fr);
+    grid-template-columns: 1.5rem minmax(0, 1fr) 20px;
     padding-inline: 0;
+  }
+
+  .module-list li::after {
+    grid-row: 1;
+    grid-column: 3;
   }
 
   .module-list li > p {

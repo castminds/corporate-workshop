@@ -92,6 +92,8 @@ function renderTheme(theme, title) {
             ${renderSample('Message example', '', message)}
             ${renderSample('Controls and focus ring', 'controls-sample', `
                 <a class="button" href="deck.html">Button</a>
+                <a class="button button-secondary" href="deck.html">
+                    Secondary button</a>
                 <a href="deck.html">Text link</a>
                 <a class="button focus-sample" href="deck.html">
                     Button with focus ring</a>`)}

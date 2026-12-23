@@ -37,6 +37,18 @@ Color never carries meaning alone. Every callout also has a label and its own ic
 - A module row or handout card is one large link, so it is easy to select.
 - Every target is at least 24px high.
 
+## Links and buttons
+
+| Element | At rest | On hover |
+| --- | --- | --- |
+| Main button | Solid fill | Swaps its fill and text color |
+| Secondary button | Outline | Fills in |
+| Text link | Thin underline | Yellow highlight, or black on a yellow slide |
+| Menu link | Gray | A line draws in from the left |
+| Row or card | An arrow on the right | A light tint, and the arrow moves 4px |
+
+Use one main button per group. Put any other action beside it as a secondary button.
+
 ## Type
 
 | Use | Font |

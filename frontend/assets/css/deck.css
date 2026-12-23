@@ -403,12 +403,10 @@ main {
   gap: var(--space-1);
 }
 
-.deck-controls a {
-  text-decoration: none;
-}
-
-.deck-controls a:hover {
-  text-decoration: underline;
+/* Yellow would disappear on a yellow slide. */
+.slide-exercise a {
+  --link-fill: var(--primary);
+  --link-fill-text: var(--on-primary);
 }
 
 .on-divider .reveal[class] .controls {

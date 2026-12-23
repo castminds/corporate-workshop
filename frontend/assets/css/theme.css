@@ -148,14 +148,21 @@ h3 {
   line-height: 1.3;
 }
 
+/* Links have a thin underline. On hover, they fill like a highlighter. */
 a {
+  --link-fill: var(--highlight);
+  --link-fill-text: var(--on-highlight);
   color: var(--primary);
+  font-weight: 500;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
+  transition: background-color var(--motion), color var(--motion);
 }
 
 a:hover {
-  text-decoration-thickness: 3px;
+  background: var(--link-fill);
+  color: var(--link-fill-text);
+  text-decoration-color: transparent;
 }
 
 :focus-visible {
@@ -225,43 +232,65 @@ a:hover {
   font-size: 22px;
 }
 
-/* Buttons */
+/* Buttons. Each one swaps its fill and text color on hover, so the change is
+   clear on any background. */
 .button,
 .copy-button,
 .theme-toggle {
   display: inline-block;
-  border: 2px solid var(--primary);
+  box-sizing: border-box;
+  border: 1px solid var(--primary);
   background: var(--primary);
   color: var(--on-primary);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: var(--size-caption);
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.3;
-  padding: 0.7em 1.2em;
+  padding: 14px 26px;
+  text-align: center;
   text-decoration: none;
+  transition: background-color var(--motion), color var(--motion);
+}
+
+.button:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.button-secondary,
+.copy-button {
+  background: transparent;
+  color: var(--primary);
+}
+
+.button-secondary:hover,
+.copy-button:hover {
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .copy-button {
-  background: var(--surface);
-  color: var(--primary);
-  padding: 0.35em 0.8em;
+  font-size: 1rem;
+  padding: 6px 14px;
 }
 
 /* Small on purpose. 24px is the minimum size for a target. */
 .theme-toggle {
-  border: 1px solid var(--text);
+  border-color: var(--text-muted);
   background: var(--surface);
   color: var(--text);
   font-size: 0.75rem;
-  font-weight: 500;
-  padding: 3px 8px;
+  letter-spacing: 0;
+  min-height: 24px;
+  padding: 3px 9px;
 }
 
-.button:hover,
-.copy-button:hover,
 .theme-toggle:hover {
-  text-decoration: underline;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
 /* Cards */
