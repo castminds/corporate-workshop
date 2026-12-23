@@ -124,8 +124,8 @@ python3 scripts/check-contrast.py
 The script reads `theme.css` and tests every text, control, and background pairing in both themes. Normal text needs 4.5:1, and focus rings need 3:1. It exits with an error if any pairing fails. Current output:
 
 ```text
-Light: 64 of 64 pairs pass. Lowest text contrast is 4.76:1, --accent on --accent-tint.
-Dark: 64 of 64 pairs pass. Lowest text contrast is 7.07:1, --danger on --danger-tint.
+Light: 67 of 67 pairs pass. Lowest text contrast is 4.76:1, --accent on --accent-tint.
+Dark: 67 of 67 pairs pass. Lowest text contrast is 7.07:1, --danger on --danger-tint.
 ```
 
 Bright yellow, green, and gold are used only as fills. Text on them is black, and green or gold labels use a darker shade.

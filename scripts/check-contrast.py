@@ -37,6 +37,9 @@ def list_pairs():
     pairs += [(tone, f"{tone}-tint", TEXT_MINIMUM) for tone in TONES]
     pairs += [
         ("on-primary", "primary", TEXT_MINIMUM),
+        ("on-primary", "primary-hover", TEXT_MINIMUM),
+        ("button-edge", "surface", CONTROL_MINIMUM),
+        ("button-edge", "surface-alt", CONTROL_MINIMUM),
         ("on-highlight", "highlight", TEXT_MINIMUM),
         ("highlight", "divider-bg", TEXT_MINIMUM),
         ("divider-text", "divider-bg", TEXT_MINIMUM),

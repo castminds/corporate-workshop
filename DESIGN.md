@@ -31,7 +31,7 @@ Color never carries meaning alone. Every callout also has a label and its own ic
 
 ## Shape and layout
 
-- Corners are square everywhere: buttons, cards, diagrams, and images.
+- Buttons have softly rounded corners, set by `--button-radius`. Cards, diagrams, and images are square.
 - The dark theme uses only black and charcoal surfaces. Yellow marks buttons, links, and exercises, so panels are never tinted.
 - The menu stays in view and underlines the current section.
 - A module row or handout card is one large link, so it is easy to select.
@@ -41,8 +41,8 @@ Color never carries meaning alone. Every callout also has a label and its own ic
 
 | Element | At rest | On hover |
 | --- | --- | --- |
-| Main button | Solid fill | Swaps its fill and text color |
-| Secondary button | Outline | Fills in |
+| Main button | Solid fill | Shifts one shade, lighter in both themes |
+| Secondary button | Outline | Gains a light wash |
 | Text link | Thin underline | Yellow highlight, or black on a yellow slide |
 | Menu link | Gray | A line draws in from the left |
 | Row or card | An arrow on the right | A light tint, and the arrow moves 4px |

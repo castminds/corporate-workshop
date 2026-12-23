@@ -541,18 +541,18 @@ kbd {
 
 .answers button {
   padding: 8px 18px;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--button-edge);
+  border-radius: var(--button-radius);
   background: var(--surface);
   color: var(--primary);
   cursor: pointer;
   font: 500 1rem / 1.5 var(--font-body);
-  transition: background-color var(--motion), color var(--motion);
+  transition: background-color var(--motion), border-color var(--motion);
 }
 
 .answers button:enabled:hover {
-  border-color: var(--on-highlight);
-  background: var(--highlight);
-  color: var(--on-highlight);
+  border-color: var(--primary);
+  background: var(--surface-alt);
 }
 
 .answers button:disabled {
