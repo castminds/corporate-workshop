@@ -236,7 +236,7 @@ export const foundations = {
     ],
     exercise: {
         title: 'sort ten pieces of data',
-        minutes: 4,
+        minutes: 4.5,
         steps: [
             'Read the ten data cards in Part A.',
             'Mark each one: OK to enter, ask first, or never enter.',
@@ -247,7 +247,7 @@ export const foundations = {
         success: 'You can give a reason for every card.',
         notes: {
             say: `
-                Take two minutes alone, then two minutes in pairs. The reasons
+                Take two and a half minutes alone, then two minutes in pairs. The reasons
                 matter more than the labels.
             `,
             ask: 'Which card caused the most disagreement?',

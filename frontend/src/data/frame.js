@@ -97,7 +97,7 @@ export const closing = [
     {
         layout: 'points',
         title: 'Before you leave',
-        minutes: 2,
+        minutes: 4,
         items: [
             ['Confidence', 'Rate yourself from 1 to 5 again.'],
             ['Knowledge check', 'Ten questions. Answers come with reasons.'],
