@@ -3,7 +3,7 @@ export const personalization = {
     shortTitle: 'Personalization',
     title: 'Set up an assistant that fits your work',
     goal: {
-        minutes: 1,
+        minutes: 0.5,
         objective: `
             Write a role profile that tells an assistant who you are, who you
             write for, and what to avoid.
@@ -24,7 +24,7 @@ export const personalization = {
         {
             layout: 'points',
             title: 'A role profile has five parts',
-            minutes: 2,
+            minutes: 1,
             items: [
                 ['Role', 'What you do and what you are responsible for'],
                 ['Audience', 'Who reads your work and what they care about'],
@@ -47,12 +47,54 @@ export const personalization = {
                 `,
             },
         },
+        {
+            layout: 'prompt',
+            title: 'Let the assistant draft your instructions',
+            minutes: 1.5,
+            label: 'Setup interview',
+            prompt: [
+                'Help me write standing instructions for my AI assistant.',
+                `Interview me first. Ask one question at a time, up to eight,
+                about my role, readers, tone, formats, and the corrections I
+                repeat. Do not ask for anything confidential.`,
+                `Then write rules I can paste into my settings, in under 200
+                words. Make each rule specific enough to check.`,
+                `Say when to ask me a question and what to do if a fact is
+                missing.`,
+                'Test the rules on one task. Tell me which to cut.',
+            ],
+            aside: [
+                ['Interview first', 'Questions bring out what you forget.'],
+                ['Rules you can check', `
+                    “Under 100 words” is clearer than “be concise.”
+                `],
+                ['Test, then trim', 'Cut rules that change nothing.'],
+                ['Full version', `
+                    In the <a href="handouts/role-profile-template.html">role
+                    profile handout</a>
+                `],
+            ],
+            notes: {
+                say: `
+                    The assistant asks, you answer, and it writes the draft.
+                    You still decide what stays. Save the result where your
+                    approved tool keeps its instructions, then open a new chat
+                    to test it. Length limits differ by tool, so shorter is
+                    safer.
+                `,
+                ask: 'Which correction do you make most often?',
+                watch: `
+                    People sharing client names or personal details during the
+                    interview. Describe the job, not the people in it.
+                `,
+            },
+        },
     ],
     exercise: {
         title: 'Write your role profile',
         minutes: 5,
         steps: [
-            'Fill in the template for your own job.',
+            'Fill in the template for your job, or use the setup prompt.',
             `Ask for an update about an office move with no profile. Use the
             facts in Part B.`,
             'Add your profile and ask again.',

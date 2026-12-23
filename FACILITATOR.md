@@ -13,7 +13,7 @@ The slides carry short prompts. The speaker notes (press **S**) tell you what to
 
 ## 90-minute session
 
-This uses the 36 core slides. Stop at "Pick one step for this week." Practice takes 47 of the 90 minutes.
+This uses the 37 core slides. Stop at "Pick one step for this week." Practice takes 47 of the 90 minutes.
 
 | Start | Block | Minutes | Practice |
 | --- | --- | --- | --- |

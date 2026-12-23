@@ -12,7 +12,7 @@ Created by Carli Cast, CAST Minds.
 | --- | --- |
 | **Audience** | Employees in any role, with no technical background |
 | **Length** | 90 minutes with the core slides, or a half day with the appendix |
-| **Slides** | 55: 36 core and 19 in the appendix |
+| **Slides** | 56: 37 core and 19 in the appendix |
 | **Practice** | 47 of the 90 minutes, across nine exercises that also work on paper |
 | **Works with** | Any approved assistant. Sidebars mention Microsoft Copilot, Google Gemini, and ChatGPT |
 | **Privacy** | No accounts, cookies, analytics, or stored answers. The browser saves only the light or dark choice |
@@ -37,7 +37,7 @@ After the workshop, people can:
 | --- | --- | --- | --- | --- |
 | Opening | 2 | 0 | 2 | 3 |
 | 1. What AI is and isn't | 5 | 2 | 7 | 14 |
-| 2. Personalization | 3 | 2 | 5 | 8 |
+| 2. Personalization | 4 | 2 | 6 | 8 |
 | 3. Prompts | 4 | 2 | 6 | 12 |
 | 4. Verifying output | 3 | 2 | 5 | 10 |
 | 5. Email and calendar | 6 | 2 | 8 | 14 |
@@ -47,7 +47,7 @@ After the workshop, people can:
 | 9. Your 30-day plan | 3 | 2 | 5 | 7 |
 | Recap | 1 | 0 | 1 | 5 |
 | Appendix divider | 0 | 1 | 1 | 0 |
-| **Total** | **36** | **19** | **55** | **90** |
+| **Total** | **37** | **19** | **56** | **90** |
 
 Each module has an opener with its objective and problem, one to four teaching slides, and an exercise. Its appendix holds one deeper slide and the common mistakes. Every slide has a `data-tier` of `core` or `appendix`.
 
