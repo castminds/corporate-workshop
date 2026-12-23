@@ -1,4 +1,4 @@
-# CAST Minds Professional Learning
+# CAST Minds Professional Development
 
 A portfolio site for corporate training and AI education. It offers a downloadable 90-minute workshop, **Working with AI, Keeping Your Judgment**, and an interactive exercise taken from it.
 
@@ -61,4 +61,4 @@ The exercise includes two sentences that are correct. Marking everything is ther
 - Lee, H.-P., et al. (2025). *The Impact of Generative AI on Critical Thinking*. CHI '25. [doi.org/10.1145/3706598.3713778](https://doi.org/10.1145/3706598.3713778)
 - National Institute of Standards and Technology. (2024). *Generative Artificial Intelligence Profile*. NIST AI 600-1. [doi.org/10.6028/NIST.AI.600-1](https://doi.org/10.6028/NIST.AI.600-1)
 
-The site font is Hanken Grotesk, used under the SIL Open Font License in `frontend/src/assets/fonts/LICENSE.txt`.
+The site font is Inter, used under the SIL Open Font License in `frontend/src/assets/fonts/LICENSE.txt`.
