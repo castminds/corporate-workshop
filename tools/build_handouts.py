@@ -41,6 +41,11 @@ def add_checkboxes(html):
 def label_table_cells(html):
     """Mark the header cells so screen readers can announce them."""
     html = html.replace("<th>", '<th scope="col">')
+    html = re.sub(
+        r'(<th scope="col")(>(?:My request|Your answer)<)',
+        r'\1 class="answer-column"\2',
+        html,
+    )
     return re.sub(
         r"<tr>\n<td><strong>(.*?)</strong>(.*?)</td>",
         r'<tr>\n<th scope="row">\1\2</th>',

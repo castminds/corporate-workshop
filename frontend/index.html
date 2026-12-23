@@ -3,27 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CAST Minds Professional Development</title>
+    <title>AI Assistants at Work | CAST Minds</title>
     <meta
       name="description"
-      content="Practical AI training for workplace teams, with an editable 90-minute workshop deck to download."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="CAST Minds Professional Development" />
-    <meta
-      property="og:description"
-      content="Practical AI training for workplace teams, with an editable 90-minute workshop deck."
-    />
-    <meta
-      property="og:url"
-      content="https://cast-minds-professional.netlify.app/"
-    />
-    <meta
-      property="og:image"
-      content="https://cast-minds-professional.netlify.app/src/assets/images/share.png"
+      content="A practical workshop that helps teams use AI tools well to work more efficiently and live more intentionally."
     />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href="https://cast-minds-professional.netlify.app/" />
     <link rel="icon" href="src/assets/icon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -33,246 +18,123 @@
       crossorigin
     />
     <link rel="stylesheet" href="src/assets/styles/main.css" />
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/pages/home.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header>
       <a class="brand" href="#main">CAST Minds Professional Development</a>
       <nav aria-label="Main">
-        <a href="#deck">Deck</a>
+        <a href="#modules">Modules</a>
+        <a href="#handouts">Handouts</a>
         <a href="#practice">Practice</a>
-        <a href="#plan">Session plan</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero">
-        <h1>AI training that teaches people to <mark>check the answer</mark></h1>
+        <h1>AI Assistants <mark>at Work</mark></h1>
         <p class="lead">
-          Workshops that help teams use AI tools well to work more efficiently
-          and live more intentionally.
+          A workshop that helps teams use AI tools well to work more
+          efficiently and live more intentionally.
         </p>
         <div class="actions">
-          <a
-            class="button"
-            href="downloads/working-with-ai-workshop.pptx"
-            download
-            >Download the workshop deck</a
+          <a class="button" href="deck.html">Open the slides</a>
+          <a href="downloads/ai-assistants-at-work.pdf" download
+            >Download the PDF</a
           >
-          <a href="#practice">Try a two-minute exercise</a>
         </div>
       </section>
 
-      <section id="deck" class="deck" aria-labelledby="deck-title">
+      <section id="modules" class="modules" aria-labelledby="modules-title">
         <div class="intro">
-          <h2 id="deck-title">Working with AI, Keeping Your Judgment</h2>
-          <p class="lead">
-            A 90-minute workshop for any workplace team. It has 16 slides, two
-            practice activities, and notes that tell the facilitator what to
-            say, ask, and listen for.
+          <h2 id="modules-title">Nine modules, 90 minutes</h2>
+          <p class="lead" id="deck-summary">
+            More than half the time is practice. An appendix holds deeper
+            slides and common mistakes for each module.
           </p>
         </div>
-        <ul
-          id="slides"
-          class="slides"
-          tabindex="0"
-          aria-label="Preview of all 16 slides"
-        >
+        <ol id="module-list" class="module-list"></ol>
+        <noscript>
+          <p>
+            The module list needs JavaScript. Every module is also in the
+            <a href="downloads/ai-assistants-at-work.pdf">PDF</a>.
+          </p>
+        </noscript>
+        <div class="keys">
+          <h3>Present with the keyboard</h3>
+          <dl>
+            <div><dt>Next, previous</dt><dd>Arrow keys</dd></div>
+            <div><dt>Overview</dt><dd>Esc or O</dd></div>
+            <div><dt>Speaker notes</dt><dd>S</dd></div>
+            <div><dt>Full screen</dt><dd>F</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="handouts" class="handouts" aria-labelledby="handouts-title">
+        <div class="intro">
+          <h2 id="handouts-title">Handouts to print or copy</h2>
+        </div>
+        <ul>
           <li>
-            <img
-              src="src/assets/images/slides/slide-01.webp"
-              alt="Slide 1. Cover: Working with AI, Keeping Your Judgment"
-              width="1280"
-              height="720"
-            />
+            <a href="handouts/prompt-framework.html">Prompt framework</a>
+            <span>Six parts of a useful prompt, on one page</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-02.webp"
-              alt="Slide 2. Four skills to practice and take back to work: predict, brief, check, decide"
-              width="1280"
-              height="720"
-            />
+            <a href="handouts/role-profile-template.html"
+              >Role profile template</a
+            >
+            <span>Tell an assistant how you work</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-03.webp"
-              alt="Slide 3. Agenda: half of the time goes to two hands-on blocks"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/verification-checklist.html"
+              >Verification checklist</a
+            >
+            <span>Seven checks before you send, on one page</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-04.webp"
-              alt="Slide 4. A language model predicts likely text, not truth"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/delegation-pattern-card.html"
+              >Delegation pattern card</a
+            >
+            <span>Email and calendar tasks, reviewed before saving</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-05.webp"
-              alt="Slide 5. AI help improved some work and hurt other work"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/prompt-library.html">Prompt library</a>
+            <span>Twenty prompts, grouped by workflow</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-06.webp"
-              alt="Slide 6. Sort the task before you open the tool"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/role-tracks.html">Role tracks</a>
+            <span>First tasks for five kinds of work</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-07.webp"
-              alt="Slide 7. Brief the tool as you would a capable new colleague"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/30-day-habit-plan.html">30-day habit plan</a>
+            <span>One change each week</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-08.webp"
-              alt="Slide 8. Practice: rewrite one request from your own work"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/practice-materials.html">Practice materials</a>
+            <span>Invented emails, notes, and drafts for the exercises</span>
           </li>
           <li>
-            <img
-              src="src/assets/images/slides/slide-09.webp"
-              alt="Slide 9. Read an AI answer four times, with one question each"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-10.webp"
-              alt="Slide 10. Practice: mark up this summary"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-11.webp"
-              alt="Slide 11. Two sentences hold up and three do not"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-12.webp"
-              alt="Slide 12. Decide what stays out before you start typing"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-13.webp"
-              alt="Slide 13. The higher the stakes, the more a person has to do"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-14.webp"
-              alt="Slide 14. Leave with one task, one check, and one owner"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-15.webp"
-              alt="Slide 15. Judge the training by what people do afterward"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="src/assets/images/slides/slide-16.webp"
-              alt="Slide 16. Sources and how to adapt this deck"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <a href="handouts/answer-key.html">Answer key</a>
+            <span>For facilitators, or after you finish</span>
           </li>
         </ul>
-        <div class="slide-controls" hidden>
-          <button id="previous-slide" class="button button-plain" type="button">
-            Previous slide
-          </button>
-          <button id="next-slide" class="button button-plain" type="button">
-            Next slide
-          </button>
-        </div>
-        <div class="downloads">
-          <div>
-            <h3>To present or adapt</h3>
-            <p class="quiet">
-              PowerPoint, 78 KB. Every slide and chart can be edited, and the
-              timed facilitator notes are included.
-            </p>
-            <a
-              class="button"
-              href="downloads/working-with-ai-workshop.pptx"
-              download
-              >Download PowerPoint</a
-            >
-          </div>
-          <div>
-            <h3>To read or share</h3>
-            <p class="quiet">
-              PDF, 112 KB. Slides only, without the notes. Neither download
-              asks for your email.
-            </p>
-            <a
-              class="button button-plain"
-              href="downloads/working-with-ai-workshop.pdf"
-              download
-              >Download PDF</a
-            >
-          </div>
-        </div>
       </section>
 
       <section id="practice" aria-labelledby="practice-title">
         <div class="intro">
           <h2 id="practice-title">Can you spot what doesn’t hold up?</h2>
           <p class="lead">
-            This is one of the workshop activities. Read the notes, then select
-            each sentence in the summary that the notes do not support. Some
-            sentences are fine.
+            Read the notes, then select each sentence in the summary that the
+            notes do not support. Some sentences are fine.
           </p>
         </div>
         <noscript>
           <p>
-            This exercise needs JavaScript. The same activity is on slides 10
-            and 11 of the deck.
+            This exercise needs JavaScript. Part D of the
+            <a href="handouts/practice-materials.html">practice materials</a>
+            has a similar one on paper.
           </p>
         </noscript>
         <div id="exercise" class="exercise" hidden>
@@ -300,68 +162,6 @@
             </button>
           </div>
         </div>
-      </section>
-
-      <section id="plan" class="plan" aria-labelledby="plan-title">
-        <div class="intro">
-          <h2 id="plan-title">What happens in the 90 minutes</h2>
-          <p class="lead">
-            Each block ends with something people have made or decided, so you
-            can see what they learned.
-          </p>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Start</th>
-              <th scope="col">Block</th>
-              <th scope="col">What people do</th>
-              <th scope="col">What they leave with</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="time">0:00</td>
-              <th scope="row">Opening</th>
-              <td>Agree on the goals and rate current confidence</td>
-              <td>A starting point to compare with the end</td>
-            </tr>
-            <tr>
-              <td class="time">0:10</td>
-              <th scope="row">How models work</th>
-              <td>See why fluent answers can be wrong, then sort a real task by how easily it can be checked</td>
-              <td>A task placed in the right category, with a reason</td>
-            </tr>
-            <tr>
-              <td class="time">0:25</td>
-              <th scope="row">Brief</th>
-              <td>Rewrite a vague request with a goal, context, limits, and format</td>
-              <td>A brief a partner can act on</td>
-            </tr>
-            <tr>
-              <td class="time">0:45</td>
-              <th scope="row">Check</th>
-              <td>Mark up an AI summary against its source</td>
-              <td>Unsupported claims found, with the reason for each</td>
-            </tr>
-            <tr>
-              <td class="time">1:10</td>
-              <th scope="row">Decide</th>
-              <td>Sort information by sensitivity and match review to the stakes</td>
-              <td>Questions for the policy owner</td>
-            </tr>
-            <tr>
-              <td class="time">1:20</td>
-              <th scope="row">Plan</th>
-              <td>Choose one task, one check, and one owner</td>
-              <td>A written commitment to revisit in 30 days</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="quiet">
-          The facilitator notes include a 60-minute version. The deck also has
-          a follow-up plan for 30 to 90 days after the session.
-        </p>
       </section>
     </main>
   </body>

@@ -197,94 +197,97 @@ section {
   color: var(--ink);
 }
 
-.button-plain {
-  background: transparent;
-  color: var(--ink);
-}
-
-.button-plain:hover {
-  background: var(--ink);
-  color: var(--white);
-}
-
 [hidden] {
   display: none !important;
 }
 
-/* Deck */
-.deck {
+/* Modules */
+.modules {
   background: var(--ink);
   color: var(--white);
 }
 
-.deck .lead,
-.deck .quiet {
+.modules .lead,
+.module-list p,
+.keys dt {
   color: #cfcfcc;
 }
 
-.deck :focus-visible {
+.modules :focus-visible {
   outline-color: var(--marker);
 }
 
-.deck .button {
-  border-color: var(--white);
-  background: var(--white);
-  color: var(--ink);
-}
-
-.deck .button:hover,
-.deck .button-plain {
-  background: transparent;
-  color: var(--white);
-}
-
-.deck .button-plain:hover {
-  background: var(--white);
-  color: var(--ink);
-}
-
-.slides {
-  display: flex;
-  gap: 1rem;
+.module-list {
   margin: 0;
   padding: 0;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: #767676 transparent;
+  counter-reset: module;
   list-style: none;
 }
 
-.slides li {
-  flex: 0 0 min(100%, 46rem);
-  scroll-snap-align: start;
-}
-
-.slides img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #4a4a4a;
-}
-
-.slide-controls {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.downloads {
+.module-list li {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 2.5rem;
+  grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 6fr) 6rem;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding-block: 1.35rem;
+  border-top: 1px solid #4a4a4a;
+  counter-increment: module;
+}
+
+.module-list li::before {
+  content: counter(module);
+  font-size: 1.375rem;
+}
+
+.module-list h3 {
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.module-list .time {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.keys {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.downloads > div {
+.keys dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin: 1.25rem 0 0;
+}
+
+.keys dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Handouts */
+.handouts {
+  background: var(--mist);
+}
+
+.handouts ul {
   display: grid;
-  justify-items: start;
-  align-content: start;
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 2rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handouts li a {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.handouts li span {
+  color: var(--charcoal);
 }
 
 /* Practice */
@@ -368,72 +371,28 @@ section {
   display: none;
 }
 
-/* Session plan */
-.plan {
-  background: var(--mist);
-}
-
-.plan table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.plan th,
-.plan td {
-  padding: 1.1rem 1.5rem 1.1rem 0;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-
-.plan thead th {
-  color: var(--charcoal);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.plan tbody th {
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.plan .time {
-  white-space: nowrap;
-}
-
-.plan .quiet {
-  margin-top: 1.5rem;
-}
-
 /* Small screens */
 @media (max-width: 52rem) {
   .exercise {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Stack each agenda row so nothing scrolls sideways. */
-  .plan thead {
-    position: absolute;
-    left: -999rem;
+  .module-list li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
   }
 
-  .plan tr {
-    display: grid;
-    gap: 0.25rem;
-    padding-block: 1.1rem;
-    border-bottom: 1px solid var(--line);
+  .module-list li > p {
+    grid-column: 2;
   }
 
-  .plan th,
-  .plan td {
-    padding: 0;
-    border: 0;
+  .module-list .time {
+    text-align: left;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html,
-  .slides {
+  html {
     scroll-behavior: auto;
   }
 

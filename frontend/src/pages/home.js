@@ -1,9 +1,6 @@
-import { setUpPractice } from './components/practice.js';
-import { setUpSlideStrip } from './components/slideStrip.js';
+import { showModules } from '../components/moduleList.js';
+import { setUpPractice } from '../components/practice.js';
+import { modules } from '../data/modules.js';
 
+showModules(document.querySelector('#module-list'), modules);
 setUpPractice(document.querySelector('#practice'));
-setUpSlideStrip(
-    document.querySelector('#slides'),
-    document.querySelector('#previous-slide'),
-    document.querySelector('#next-slide'),
-);

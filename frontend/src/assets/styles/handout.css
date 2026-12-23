@@ -104,20 +104,31 @@ tr {
   break-inside: avoid;
 }
 
-/* Blank cells need room for handwriting. */
 th,
 td {
-  height: 2.6rem;
   padding: 0.5rem 0.7rem;
   border: 1px solid #b9b9b5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   text-align: left;
   vertical-align: top;
 }
 
+/* Blank cells need room for handwriting. */
+td:empty {
+  height: 2.6rem;
+}
+
+.answer-column {
+  width: 45%;
+}
+
 thead th {
-  height: auto;
   background: #f2f2f0;
+}
+
+/* Keep a message heading with its text. */
+p:has(+ blockquote) {
+  break-after: avoid;
 }
 
 tbody th {
@@ -138,6 +149,11 @@ tbody th {
 
   nav {
     display: none;
+  }
+
+  /* Without this, the right edge of a table is cut off. */
+  main {
+    padding-right: 1px;
   }
 
   h1 {
