@@ -5,6 +5,7 @@ import { verification } from './modules/verification.js';
 import { delegation } from './modules/delegation.js';
 import { planning } from './modules/planning.js';
 import { meetings } from './modules/meetings.js';
+import { techniques } from './modules/techniques.js';
 
 // The deck and the website show the modules in this order.
 export const modules = [
@@ -15,4 +16,5 @@ export const modules = [
     delegation,
     planning,
     meetings,
+    techniques,
 ];
