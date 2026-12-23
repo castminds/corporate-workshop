@@ -405,22 +405,9 @@ section {
   margin-top: 1.5rem;
 }
 
-/* About */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-}
-
-.about > div {
-  display: grid;
-  gap: 1.25rem;
-}
-
 /* Small screens */
 @media (max-width: 52rem) {
-  .exercise,
-  .about {
+  .exercise {
     grid-template-columns: minmax(0, 1fr);
   }
 
