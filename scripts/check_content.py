@@ -2,7 +2,7 @@
 
 Looks for em dashes, emojis, tracking links, contact details, access keys,
 and broken local links. Run from the repository root:
-    python3 tools/check_content.py
+    python3 scripts/check_content.py
 """
 import re
 import sys

@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Prompt library starter | AI Assistants at Work</title>
-    <link rel="icon" href="../src/assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../src/assets/styles/handout.css" />
+    <link
+      rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="stylesheet" href="../assets/css/handout.css" />
+    <script type="module" src="../src/pages/handout.js"></script>
   </head>
   <body>
     <nav aria-label="Handout">
@@ -16,31 +20,191 @@
 <h1>Prompt library starter</h1>
 <p>Twenty prompts, grouped by workflow. Replace anything in brackets and remove what you do not need. Check the result before you use it.</p>
 <h2>Writing</h2>
-<p><strong>1. First draft.</strong> Draft a [type of document] for [reader] about [topic]. Use only these facts: [facts]. Keep it under [length]. List anything that is missing.</p>
-<p><strong>2. Plain language.</strong> Rewrite this for someone new to [subject]. Keep every fact, number, and deadline. List any change that could affect the meaning.</p>
-<p><strong>3. Shorter.</strong> Cut this to [number] words. Keep the request, the deadline, and the reason. Tell me what you removed.</p>
-<p><strong>4. Tone check.</strong> Read this as [reader]. Quote any sentence that could sound cold, vague, or defensive, and suggest a replacement for each.</p>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>1. First draft</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Draft a [type of document] for [reader] about [topic]. Use only these facts: [facts]. Keep it under [length]. List anything that is missing.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>2. Plain language</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Rewrite this for someone new to [subject]. Keep every fact, number, and deadline. List any change that could affect the meaning.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>3. Shorter</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Cut this to [number] words. Keep the request, the deadline, and the reason. Tell me what you removed.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>4. Tone check</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Read this as [reader]. Quote any sentence that could sound cold, vague, or defensive, and suggest a replacement for each.</p>
+</div>
+</div>
 <h2>Understanding</h2>
-<p><strong>5. Summary with evidence.</strong> Summarize this document in ten lines. Quote the sentence behind each point. List what it does not answer.</p>
-<p><strong>6. Compare.</strong> Compare these two documents in a table: what matches, what differs, and what appears in only one. Quote the relevant lines.</p>
-<p><strong>7. Explain.</strong> Explain [topic] in three levels: one sentence, one paragraph, and one example from [my field]. Tell me which parts I should verify and where.</p>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>5. Summary with evidence</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Summarize this document in ten lines. Quote the sentence behind each point. List what it does not answer.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>6. Compare</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Compare these two documents in a table: what matches, what differs, and what appears in only one. Quote the relevant lines.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>7. Explain</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Explain [topic] in three levels: one sentence, one paragraph, and one example from [my field]. Tell me which parts I should verify and where.</p>
+</div>
+</div>
 <h2>Email and calendar</h2>
-<p><strong>8. Read-only triage.</strong> Look at messages received since [date]. List the ones that need a date, decision, or reply from me. Include sender, subject, and the exact words. Do not change or send anything.</p>
-<p><strong>9. Draft event.</strong> Use the email from [person and team] with the subject [subject]. Draft an event for [date, time, time zone, length] on my [name] calendar. Invite only [person]. Show me the draft and any conflicts before you save.</p>
-<p><strong>10. Reply draft.</strong> Draft a reply to this message that says [answer]. Keep it under 80 words. Do not add promises or dates. Do not send it.</p>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>8. Read-only triage</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Look at messages received since [date]. List the ones that need a date, decision, or reply from me. Include sender, subject, and the exact words. Do not change or send anything.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>9. Draft event</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Use the email from [person and team] with the subject [subject]. Draft an event for [date, time, time zone, length] on my [name] calendar. Invite only [person]. Show me the draft and any conflicts before you save.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>10. Reply draft</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Draft a reply to this message that says [answer]. Keep it under 80 words. Do not add promises or dates. Do not send it.</p>
+</div>
+</div>
 <h2>Day and week</h2>
-<p><strong>11. Daily brief.</strong> Here are my calendar and task list for today. Give me my three priorities with a reason for each, the first small step for the first one, and anything that conflicts. List what can wait. Leave at least one hour unplanned. Use only what I gave you, and ask if a due date is missing. Keep it under 150 words.</p>
-<p><strong>12. Weekly plan.</strong> Help me plan Monday to Friday. My fixed meetings are [list]. My deadlines are [list]. I have about [number] hours of open time. Estimate each task, then tell me what does not fit. Suggest what to move, shorten, or ask for help with.</p>
-<p><strong>13. Priority triage.</strong> Sort these tasks into do first, schedule, hand off, and drop. Give one reason for each. Ask me about any task with no due date or no clear consequence.</p>
-<p><strong>14. Time-blocking.</strong> Place these tasks around my fixed meetings. Put my hardest task in [time of day]. Leave one hour open as a buffer and include breaks. Tell me what does not fit.</p>
-<p><strong>15. Shutdown summary.</strong> Help me close the day. Ask me one question at a time: what I finished, what is still open, and who is waiting on me. Then write three lines: what is done, my first step tomorrow, and one message I owe someone. Do not add new tasks.</p>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>11. Daily brief</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Here are my calendar and task list for today. Give me my three priorities with a reason for each, the first small step for the first one, and anything that conflicts. List what can wait. Leave at least one hour unplanned. Use only what I gave you, and ask if a due date is missing. Keep it under 150 words.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>12. Weekly plan</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Help me plan Monday to Friday. My fixed meetings are [list]. My deadlines are [list]. I have about [number] hours of open time. Estimate each task, then tell me what does not fit. Suggest what to move, shorten, or ask for help with.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>13. Priority triage</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Sort these tasks into do first, schedule, hand off, and drop. Give one reason for each. Ask me about any task with no due date or no clear consequence.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>14. Time-blocking</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Place these tasks around my fixed meetings. Put my hardest task in [time of day]. Leave one hour open as a buffer and include breaks. Tell me what does not fit.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>15. Shutdown summary</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Help me close the day. Ask me one question at a time: what I finished, what is still open, and who is waiting on me. Then write three lines: what is done, my first step tomorrow, and one message I owe someone. Do not add new tasks.</p>
+</div>
+</div>
 <h2>Meetings</h2>
-<p><strong>16. Meeting brief.</strong> Prepare me for a [length] meeting about [topic]. Use only the agenda and notes below. Give me the decision we need, what we agreed last time, and open questions. Mark anything the notes do not answer as &ldquo;unknown.&rdquo;</p>
-<p><strong>17. Notes to actions.</strong> Turn these notes into a table: action, owner, due date. If an owner or date is missing, write &ldquo;not given.&rdquo; List decisions separately. Do not turn a discussion into a decision.</p>
-<p><strong>18. Follow-up email.</strong> Draft a follow-up from this action table. Start with what was decided. List each action with its owner and date. Ask for whatever is missing. Do not send it.</p>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>16. Meeting brief</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Prepare me for a [length] meeting about [topic]. Use only the agenda and notes below. Give me the decision we need, what we agreed last time, and open questions. Mark anything the notes do not answer as &ldquo;unknown.&rdquo;</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>17. Notes to actions</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Turn these notes into a table: action, owner, due date. If an owner or date is missing, write &ldquo;not given.&rdquo; List decisions separately. Do not turn a discussion into a decision.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>18. Follow-up email</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Draft a follow-up from this action table. Start with what was decided. List each action with its owner and date. Ask for whatever is missing. Do not send it.</p>
+</div>
+</div>
 <h2>Improving a result</h2>
-<p><strong>19. Options.</strong> Give me three different versions. For each one, name its main strength and its main tradeoff. Do not choose for me.</p>
-<p><strong>20. Critique.</strong> Review this draft as a careful editor. Quote the three weakest points, say what is wrong with each, and suggest a change. Then list every claim that did not come from the text I gave you. Do not rewrite it yet.</p>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>19. Options</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Give me three different versions. For each one, name its main strength and its main tradeoff. Do not choose for me.</p>
+</div>
+</div>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>20. Critique</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
+<p>Review this draft as a careful editor. Quote the three weakest points, say what is wrong with each, and suggest a change. Then list every claim that did not come from the text I gave you. Do not rewrite it yet.</p>
+</div>
+</div>
 <h2>Your own prompts</h2>
 <table>
 <thead>

@@ -1,6 +1,6 @@
 // Print the slide counts and minutes for the README table.
 // Run from the repository root with Node 22 or later:
-//     node tools/count_slides.mjs
+//     node scripts/count_slides.mjs
 import { appendix, cover, habits, recap } from '../frontend/src/data/frame.js';
 import { modules } from '../frontend/src/data/modules.js';
 import {

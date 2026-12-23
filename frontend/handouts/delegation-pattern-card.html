@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Delegation pattern card | AI Assistants at Work</title>
-    <link rel="icon" href="../src/assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../src/assets/styles/handout.css" />
+    <link
+      rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="stylesheet" href="../assets/css/handout.css" />
+    <script type="module" src="../src/pages/handout.js"></script>
   </head>
   <body>
     <nav aria-label="Handout">
@@ -57,12 +61,18 @@
 <h2>Worked example</h2>
 <p><strong>Weak:</strong> &ldquo;See the email from Tod about Wednesday&rsquo;s meeting and add it to my calendar.&rdquo;</p>
 <p><strong>Strong:</strong></p>
-<blockquote>
+<div class="prompt-block">
+<div class="prompt-head">
+<h3>Prompt</h3>
+<button class="copy-button" type="button">Copy prompt</button>
+</div>
+<div class="prompt-text">
 <p><strong>Source:</strong> Use the email from Tod in Facilities with the subject &ldquo;Wednesday: floor plan review,&rdquo; received since Monday, March 1.</p>
 <p><strong>Action:</strong> Draft a 45-minute event for Wednesday, March 3 at 2:00 p.m. Mountain on my Work calendar.</p>
 <p><strong>Constraints:</strong> Invite only Tod. Use only details from that email. If another message, person, or date could match, ask me.</p>
 <p><strong>Confirmation:</strong> Show me the draft and any conflicts. Do not save or send anything until I say yes.</p>
-</blockquote>
+</div>
+</div>
 <h2>If something is unclear, it should ask</h2>
 <table>
 <thead>
