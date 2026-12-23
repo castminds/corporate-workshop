@@ -24,95 +24,66 @@ export const cover = {
     },
 };
 
-export const opening = [
-    {
-        layout: 'steps',
-        title: 'Four habits run through every module',
-        minutes: 2,
-        steps: [
-            ['Protect', 'Decide what stays out before you type.'],
-            ['Brief', 'Give the assistant what a new colleague would need.'],
-            ['Check', 'Verify the claims that matter before you use them.'],
-            ['Own', 'Stay responsible for anything you send or save.'],
-        ],
-        notes: {
-            say: `
-                These four words are the short version of the whole workshop.
-                If someone forgets everything else, these are the part to
-                keep.
-            `,
-            ask: 'Which of the four do you already do well?',
-        },
+export const habits = {
+    layout: 'steps',
+    title: 'Four habits run through every module',
+    minutes: 2,
+    steps: [
+        ['Protect', 'Decide what stays out before you type.'],
+        ['Brief', 'Give the assistant what a new colleague would need.'],
+        ['Check', 'Verify the claims that matter before you use them.'],
+        ['Own', 'Stay responsible for anything you send or save.'],
+    ],
+    footnote: `
+        Yellow slides are practice. Work alone or in pairs, on paper or in
+        your company’s approved tool. Speaking up is optional.
+    `,
+    notes: {
+        say: `
+            These four words are the short version of the workshop. Name the
+            finish time and any break now, so nobody has to keep track, and
+            point out where the printed handouts are.
+        `,
+        ask: 'Which of the four do you already do well?',
+        watch: `
+            Anyone without access to an approved tool. Pair them with someone
+            who has it, or give them the paper version.
+        `,
     },
-    {
-        layout: 'points',
-        title: 'How this session works',
-        minutes: 2,
-        items: [
-            ['Yellow slides', 'You do something. The time is on the slide.'],
-            ['Practice materials', `
-                Every email, name, and number is invented for training.
-            `],
-            ['Sharing', 'Work alone or in pairs. Speaking up is optional.'],
-            ['Your tool', `
-                Use the assistant your company approves. If you have none, the
-                exercises also work on paper.
-            `],
-            ['Questions', 'Interrupt at any time, or write them down.'],
-        ],
-        notes: {
-            say: `
-                Name the breaks and the finish time now, so nobody has to keep
-                track. Point out where the printed handouts are.
-            `,
-            watch: `
-                Anyone without access to an approved tool. Pair them with
-                someone who has it, or give them the paper version.
-            `,
-        },
-    },
-];
+};
 
-export const closing = [
-    {
-        layout: 'steps',
-        title: 'Start with one task, not nine modules',
-        minutes: 2,
-        steps: [
-            ['Today', 'Put your first task and its check on your calendar.'],
-            ['This week', 'Do the task twice. Note what you had to fix.'],
-            ['In 30 days', `
-                Compare with where you started. Keep, change, or drop it.
-            `],
-        ],
-        notes: {
-            say: `
-                A smaller plan that happens is worth more than an ambitious
-                one that does not. Dropping a task that did not help is a good
-                result, because you tested it.
-            `,
-            ask: 'What is the one task you are starting with?',
-        },
+export const recap = {
+    title: 'Pick one step for this week',
+    minutes: 5,
+    footnote: `
+        Before you leave: rate your confidence again and take the short quiz.
+    `,
+    notes: {
+        say: `
+            One step is enough. A small plan that happens is worth more than an
+            ambitious one that does not. The knowledge check measures the
+            workshop, not the person, so say who will see the results. This is
+            the last core slide. The appendix follows it.
+        `,
+        ask: 'Which one are you starting with, and when?',
+        watch: `
+            Confidence that goes down a little. It can mean people now know
+            what to check.
+        `,
     },
-    {
-        layout: 'points',
-        title: 'Before you leave',
-        minutes: 4,
-        items: [
-            ['Confidence', 'Rate yourself from 1 to 5 again.'],
-            ['Knowledge check', 'Ten questions. Answers come with reasons.'],
-            ['Handouts', 'Take the habit plan and the prompt library.'],
-            ['Follow-up', 'Expect a short survey in 30 days.'],
-        ],
-        notes: {
-            say: `
-                Explain that the knowledge check measures the workshop, not
-                the person. Say who will see the results.
-            `,
-            watch: `
-                Confidence going down a little can be a good sign. It often
-                means people now know what to check.
-            `,
-        },
+};
+
+export const appendix = {
+    title: 'Appendix',
+    text: `
+        For each module: one deeper slide and the most common mistakes. Use
+        them for questions, follow-up sessions, or the half-day version.
+    `,
+    minutes: 0,
+    notes: {
+        say: `
+            Stop before this slide in a 90-minute session. To jump here during
+            a module, use the appendix link on its exercise slide.
+        `,
     },
-];
+};

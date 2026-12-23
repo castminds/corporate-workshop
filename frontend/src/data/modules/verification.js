@@ -2,17 +2,8 @@ export const verification = {
     id: 'verification',
     shortTitle: 'Verifying output',
     title: 'Verify the output before you use it',
-    opener: {
-        minutes: 0.5,
-        notes: {
-            say: `
-                This is the skill that makes the others safe. It is also the
-                one people skip when they are busy.
-            `,
-        },
-    },
     goal: {
-        minutes: 0.5,
+        minutes: 1,
         objective: `
             Check an AI draft against its source and decide whether to use it,
             fix it, or hand it to someone with more expertise.
@@ -33,7 +24,7 @@ export const verification = {
         {
             layout: 'table',
             title: 'Seven things to check',
-            minutes: 1.5,
+            minutes: 2,
             headers: ['Check', 'Ask yourself'],
             rows: [
                 ['Facts', 'Does the source actually say this?'],
@@ -46,8 +37,10 @@ export const verification = {
             ],
             notes: {
                 say: `
-                    The first five can be checked against something. The last
-                    two are judgments, and they belong to you.
+                    Mark every name, number, date, and source first, then
+                    match each one to the original. The first five checks have
+                    a right answer. The last two are judgments, and they
+                    belong to you.
                 `,
                 ask: 'Which check would you be tempted to skip?',
                 watch: `
@@ -56,39 +49,37 @@ export const verification = {
                 `,
             },
         },
-        {
-            layout: 'steps',
-            title: 'Read the draft with the source beside it',
-            minutes: 1.5,
-            steps: [
-                ['Mark', `
-                    Underline every name, number, date, and source.
-                `],
-                ['Match', `
-                    Find each one in the original. No match means it is
-                    unsupported.
-                `],
-                ['Look for gaps', `
-                    Ask what the source says that the draft leaves out.
-                `],
-                ['Decide', 'Use it, fix it, or hand it to someone else.'],
-            ],
-            footnote: `
-                Short on time? Check the claims that would cause the most harm
-                if they were wrong.
+    ],
+    exercise: {
+        title: 'find four planted errors',
+        minutes: 7,
+        steps: [
+            'Read the project notes and the AI-style draft in Part D.',
+            'Mark every name, number, date, and source in the draft.',
+            'Match each one to the notes. Four of them are wrong.',
+            'Write one sentence the draft should have included.',
+        ],
+        handout: { file: 'practice-materials', label: 'Practice, Part D' },
+        success: 'You can point to the line that proves each error.',
+        notes: {
+            say: `
+                Work alone for four minutes, compare for two, then take one
+                minute as a group. Tell people there are exactly four planted
+                errors, and that some details are correct.
             `,
-            notes: {
-                say: `
-                    Reading a draft from top to bottom makes it feel true.
-                    Marking the claims first breaks that effect, because you
-                    are looking up items and not following a story.
-                `,
-            },
+            watch: `
+                People who mark correct details as wrong. Ask them to show the
+                line in the notes. Doubting everything is not the same as
+                checking.
+            `,
         },
+    },
+    nextStep: 'Use the checklist on one real draft before you send it.',
+    appendix: [
         {
             layout: 'table',
             title: 'Some decisions need a person',
-            minutes: 1.5,
+            minutes: 3,
             headers: ['When the output', 'A person must'],
             rows: [
                 ['Affects someone’s job, pay, or health',
@@ -111,61 +102,8 @@ export const verification = {
             },
         },
     ],
-    exercise: {
-        title: 'find four planted errors',
-        minutes: 4.5,
-        steps: [
-            'Read the project notes and the AI-style draft in Part D.',
-            'Mark every name, number, date, and source in the draft.',
-            'Match each one to the notes. Four of them are wrong.',
-            'Write one sentence the draft should have included.',
-        ],
-        handout: { file: 'practice-materials', label: 'Practice, Part D' },
-        success: 'You can point to the line that proves each error.',
-        notes: {
-            say: `
-                Work alone for three minutes, then compare for a minute and a
-                half. Tell people there are exactly four planted errors, and
-                that some details are correct.
-            `,
-            watch: `
-                People who mark correct details as wrong. Ask them to show the
-                line in the notes. Doubting everything is not the same as
-                checking.
-            `,
-        },
-    },
-    debrief: [
-        {
-            layout: 'table',
-            title: 'The four planted errors',
-            minutes: 1,
-            headers: ['Type', 'The draft said', 'The notes say'],
-            rows: [
-                ['Number', '85% approved within two days',
-                    '36 of 48, which is 75%'],
-                ['Name', 'Marcus ran the pilot',
-                    'Priya ran it. Marcus approves the budget'],
-                ['Source', 'A “2026 Supply Process Study”',
-                    'No study is mentioned'],
-                ['Date', 'Recommendation by March 21', 'March 12'],
-            ],
-            footnote: `
-                Also missing: feedback was mixed, and the form was hard to use
-                on a phone.
-            `,
-            notes: {
-                say: `
-                    Two of these look like small slips, and one is a source
-                    that does not exist. The missing feedback is not one of
-                    the four errors, but it changes the story the most.
-                `,
-                ask: 'Which one would have caused the most trouble?',
-            },
-        },
-    ],
     mistakes: {
-        minutes: 0.5,
+        minutes: 2,
         rows: [
             ['Checking only the parts that look odd',
                 'Check every name, number, date, and source'],
@@ -181,18 +119,6 @@ export const verification = {
                 Asking “are you sure?” can make an assistant change a correct
                 answer. The original document does not change its mind.
             `,
-        },
-    },
-    recap: {
-        minutes: 0.5,
-        points: [
-            'Mark the claims first, then match them to the source.',
-            'Look for what is missing, not only what is wrong.',
-            'The person who sends it is responsible for it.',
-        ],
-        nextStep: 'Use the checklist on one real draft before you send it.',
-        notes: {
-            say: 'The one-page checklist is in the handouts.',
         },
     },
 };

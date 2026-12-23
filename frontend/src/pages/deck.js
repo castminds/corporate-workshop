@@ -1,11 +1,13 @@
 import Reveal from '../../vendor/reveal/reveal.mjs';
 import RevealNotes from '../../vendor/reveal/notes.mjs';
 import {
+    renderAppendix,
     renderCover,
     renderModule,
-    renderStandaloneSlides,
+    renderRecap,
+    renderStandaloneSlide,
 } from '../components/deckSections.js';
-import { closing, cover, opening } from '../data/frame.js';
+import { appendix, cover, habits, recap } from '../data/frame.js';
 import { modules } from '../data/modules.js';
 
 const prefersReducedMotion = window.matchMedia(
@@ -14,9 +16,10 @@ const prefersReducedMotion = window.matchMedia(
 
 document.querySelector('.slides').innerHTML = [
     renderCover(cover),
-    renderStandaloneSlides(opening),
+    renderStandaloneSlide(habits),
     ...modules.map(renderModule),
-    renderStandaloneSlides(closing),
+    renderRecap(recap, modules),
+    renderAppendix(appendix, modules),
 ].join('');
 
 const deck = new Reveal({

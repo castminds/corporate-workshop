@@ -1,10 +1,21 @@
 import { slideLayouts } from './slideLayouts.js';
 import {
+    addMinutes,
     describeMinutes,
-    getModuleMinutes,
+    listCoreSlides,
 } from '../utils/timing.js';
 
 const noteLabels = { say: 'Say', ask: 'Ask', watch: 'Watch for' };
+
+// Reveal.js uses these to fill the screen around the slide. They match the
+// slide backgrounds in deck.css.
+const screenColors = {
+    cover: '#161616',
+    goal: '#161616',
+    divider: '#161616',
+    exercise: '#f4dd94',
+    mistakes: '#f2f2f0',
+};
 
 /** Render speaker notes with the time first, so pacing is easy to find. */
 function renderNotes({ minutes, notes }) {
@@ -20,11 +31,14 @@ function renderNotes({ minutes, notes }) {
 }
 
 /** Wrap slide content in a section that Reveal.js can display. */
-function renderSection(slide, { kind, label = '', id = '' }, content) {
+function renderSection(slide, options, content) {
+    const { kind, tier = 'core', label = '', id = '' } = options;
     return `
         <section
             class="slide-${kind}"
             ${id ? `id="${id}"` : ''}
+            data-tier="${tier}"
+            data-background-color="${screenColors[kind] ?? '#ffffff'}"
             data-timing="${slide.minutes * 60}">
             <div class="slide-body">
                 ${label ? `<p class="module-label">${label}</p>` : ''}
@@ -34,29 +48,26 @@ function renderSection(slide, { kind, label = '', id = '' }, content) {
         </section>`;
 }
 
-function renderLesson(slide, label) {
-    return renderSection(slide, { kind: 'lesson', label }, `
+function renderLesson(slide, options) {
+    return renderSection(slide, { ...options, kind: 'lesson' }, `
         <h2>${slide.title}</h2>
         ${slideLayouts[slide.layout](slide)}`);
 }
 
-function renderOpener(module, number) {
-    const minutes = describeMinutes(getModuleMinutes(module));
-    const { opener, id, title } = module;
-    return renderSection(opener, { kind: 'opener', id }, `
-        <p class="module-number">Module ${number}</p>
+/** Render the module opener: title, objective, and problem on one slide. */
+function renderGoal(module, number) {
+    const minutes = describeMinutes(addMinutes(listCoreSlides(module)));
+    const { goal, id, title } = module;
+    return renderSection(goal, { kind: 'goal', id }, `
+        <p class="module-label">Module ${number}, ${minutes}</p>
         <h2>${title}</h2>
-        <p class="lead">${minutes}</p>`);
+        <dl>
+            <div><dt>You will be able to</dt><dd>${goal.objective}</dd></div>
+            <div><dt>The problem it solves</dt><dd>${goal.problem}</dd></div>
+        </dl>`);
 }
 
-function renderGoal({ goal }, label) {
-    return renderSection(goal, { kind: 'goal', label }, `
-        <h2>${goal.objective}</h2>
-        <h3>The problem this solves</h3>
-        <p class="lead">${goal.problem}</p>`);
-}
-
-function renderExercise({ exercise }, label) {
+function renderExercise({ exercise, id }, label) {
     const steps = exercise.steps.map(step => `<li>${step}</li>`).join('');
     const minutes = describeMinutes(exercise.minutes);
     return renderSection(exercise, { kind: 'exercise', label }, `
@@ -70,12 +81,15 @@ function renderExercise({ exercise }, label) {
                         >${exercise.handout.label}</a>
                 </dd></div>
                 <div><dt>Done when</dt><dd>${exercise.success}</dd></div>
+                <div><dt>Appendix</dt><dd>
+                    <a href="#/${id}-more">Common mistakes and more</a>
+                </dd></div>
             </dl>
         </div>`);
 }
 
-function renderMistakes({ mistakes }, label) {
-    return renderSection(mistakes, { kind: 'mistakes', label }, `
+function renderMistakes({ mistakes }, options) {
+    return renderSection(mistakes, { ...options, kind: 'mistakes' }, `
         <h2>Common mistakes</h2>
         ${slideLayouts.table({
             headers: ['Instead of', 'Try'],
@@ -83,28 +97,45 @@ function renderMistakes({ mistakes }, label) {
         })}`);
 }
 
-function renderRecap({ recap }, label) {
-    const points = recap.points.map(point => `<li>${point}</li>`).join('');
-    return renderSection(recap, { kind: 'recap', label }, `
-        <h2>Take this with you</h2>
-        <ul>${points}</ul>
-        <p class="next-step"><strong>This week:</strong> ${recap.nextStep}</p>`);
-}
-
-/** Render one module as a vertical stack of slides. */
+/** Render the core slides of one module as a vertical stack. */
 export function renderModule(module, index) {
     const number = index + 1;
     const label = `${number}. ${module.shortTitle}`;
     return `
         <section>
-            ${renderOpener(module, number)}
-            ${renderGoal(module, label)}
-            ${module.slides.map(slide => renderLesson(slide, label)).join('')}
+            ${renderGoal(module, number)}
+            ${module.slides
+                .map(slide => renderLesson(slide, { label })).join('')}
             ${renderExercise(module, label)}
-            ${(module.debrief ?? [])
-                .map(slide => renderLesson(slide, label)).join('')}
-            ${renderMistakes(module, label)}
-            ${renderRecap(module, label)}
+        </section>`;
+}
+
+/** Render one module's appendix slides, with a link back to the module. */
+function renderModuleAppendix(module, index) {
+    const options = {
+        tier: 'appendix',
+        label: `
+            Appendix ${index + 1}. ${module.shortTitle}
+            <a href="#/${module.id}">Back to module ${index + 1}</a>`,
+    };
+    const lessons = module.appendix.map((slide, position) => renderLesson(
+        slide,
+        { ...options, id: position === 0 ? `${module.id}-more` : '' },
+    ));
+    return lessons.join('') + renderMistakes(module, options);
+}
+
+/** Render the appendix as one vertical stack after the core deck. */
+export function renderAppendix(divider, modules) {
+    return `
+        <section>
+            ${renderSection(
+                divider,
+                { kind: 'divider', tier: 'appendix', id: 'appendix' },
+                `<h2>${divider.title}</h2>
+                <p class="lead">${divider.text}</p>`,
+            )}
+            ${modules.map(renderModuleAppendix).join('')}
         </section>`;
 }
 
@@ -116,7 +147,17 @@ export function renderCover(cover) {
         <p class="author">${cover.author}</p>`);
 }
 
-/** Render slides that sit outside the modules. */
-export function renderStandaloneSlides(slides) {
-    return slides.map(slide => renderLesson(slide, '')).join('');
+/** Render a core slide that sits outside the modules. */
+export function renderStandaloneSlide(slide) {
+    return renderLesson(slide, {});
+}
+
+/** Render the recap, built from the next step in each module. */
+export function renderRecap(recap, modules) {
+    const steps = modules.map((module, index) => `
+        <li><strong>${index + 1}.</strong> ${module.nextStep}</li>`).join('');
+    return renderSection(recap, { kind: 'recap', id: 'recap' }, `
+        <h2>${recap.title}</h2>
+        <ul>${steps}</ul>
+        <p class="footnote">${recap.footnote}</p>`);
 }

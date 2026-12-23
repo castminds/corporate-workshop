@@ -2,17 +2,8 @@ export const habits = {
     id: 'habits',
     shortTitle: 'Your 30-day plan',
     title: 'Role tracks and a 30-day habit plan',
-    opener: {
-        minutes: 0.5,
-        notes: {
-            say: `
-                Everything so far was practice. This module turns it into
-                something people will do next week.
-            `,
-        },
-    },
     goal: {
-        minutes: 0.5,
+        minutes: 1,
         objective: `
             Choose three recurring tasks to delegate, and decide how you will
             know whether each one helped.
@@ -29,105 +20,6 @@ export const habits = {
         },
     },
     slides: [
-        {
-            layout: 'table',
-            title: 'Find your starting point by role',
-            minutes: 1.5,
-            headers: ['Track', 'Good first tasks', 'Check before use'],
-            rows: [
-                ['Sales and customer-facing',
-                    'Call prep, follow-up drafts',
-                    'Prices, promises, customer names'],
-                ['Marketing and communications',
-                    'Outlines, versions for each channel',
-                    'Claims, permissions, brand voice'],
-                ['Operations and projects',
-                    'Status summaries, action lists',
-                    'Dates, owners, dependencies'],
-                ['HR and people managers',
-                    'Onboarding lists, policy questions',
-                    'Privacy, fairness, a human decision'],
-                ['Individual contributors',
-                    'Daily brief, long-document summary',
-                    'Facts against the source'],
-            ],
-            notes: {
-                say: `
-                    Give people a moment to find their row. The role tracks
-                    handout has three tasks and a starter prompt for each.
-                `,
-                watch: `
-                    HR and people managers. Performance reviews, hiring, and
-                    discipline stay with people, and employee records stay out
-                    of unapproved tools.
-                `,
-            },
-        },
-        {
-            layout: 'columns',
-            title: 'Choose a first task that is easy to check',
-            minutes: 1,
-            columns: [
-                {
-                    label: 'Start here',
-                    tone: 'tone-ask',
-                    items: [
-                        'You do it every week',
-                        'You know what good looks like',
-                        'A mistake is easy to fix',
-                    ],
-                },
-                {
-                    label: 'Wait for later',
-                    items: [
-                        'You do it once a year',
-                        'Someone else would have to check it',
-                        'It uses “ask first” information',
-                    ],
-                },
-                {
-                    label: 'Keep with a person',
-                    tone: 'tone-stop',
-                    items: [
-                        'It decides something about someone',
-                        'It needs your relationship',
-                        'It is on the never-enter list',
-                    ],
-                },
-            ],
-            notes: {
-                say: `
-                    The best first task is a little boring. It repeats, so you
-                    can compare results.
-                `,
-                ask: 'What do you do every week that you could check quickly?',
-            },
-        },
-        {
-            layout: 'table',
-            title: 'Give each task a measure you can see',
-            minutes: 1,
-            headers: ['Task', 'Weak measure', 'Useful measure'],
-            rows: [
-                ['Follow-up emails', '“Save time”',
-                    'Sent the same day, no wrong names or dates'],
-                ['Weekly status report', '“Better reports”',
-                    'No one has to ask who owns an item'],
-                ['Daily brief', '“Be more organized”',
-                    'First task started within 15 minutes'],
-            ],
-            footnote: `
-                Include quality, not only speed. Fast and wrong costs more
-                later.
-            `,
-            notes: {
-                say: `
-                    A useful measure is something another person could observe.
-                    Write down where you are today, or you will have nothing
-                    to compare with.
-                `,
-            },
-        },
         {
             layout: 'steps',
             title: 'Thirty days, one change each week',
@@ -156,7 +48,7 @@ export const habits = {
     ],
     exercise: {
         title: 'choose three tasks and a measure',
-        minutes: 5,
+        minutes: 4.5,
         steps: [
             'List three tasks you do every week.',
             'Write a measure for each one that someone else could see.',
@@ -167,14 +59,52 @@ export const habits = {
         success: 'Your first task has a date.',
         notes: {
             say: `
-                Three minutes to write, two to share with a partner. Do the
+                Three minutes to write, then a minute and a half to share with
+                a partner. The role tracks handout has ideas by job. Do the
                 calendar step in the room. It is the step that gets skipped.
             `,
             ask: 'What could get in the way, and what will you do then?',
         },
     },
+    nextStep: 'Do your first task once before Friday.',
+    appendix: [
+        {
+            layout: 'table',
+            title: 'Find your starting point by role',
+            minutes: 3,
+            headers: ['Track', 'Good first tasks', 'Check before use'],
+            rows: [
+                ['Sales and service',
+                    'Call prep, follow-up drafts',
+                    'Prices, promises, names'],
+                ['Marketing',
+                    'Outlines, channel versions',
+                    'Claims, permissions, voice'],
+                ['Operations',
+                    'Status summaries, action lists',
+                    'Dates, owners, dependencies'],
+                ['HR and managers',
+                    'Onboarding lists, policy questions',
+                    'Privacy, fairness'],
+                ['All other roles',
+                    'Daily brief, summaries',
+                    'Facts against the source'],
+            ],
+            notes: {
+                say: `
+                    Give people a moment to find their row. The role tracks
+                    handout has three tasks and a starter prompt for each.
+                `,
+                watch: `
+                    HR and people managers. Performance reviews, hiring, and
+                    discipline stay with people, and employee records stay out
+                    of unapproved tools.
+                `,
+            },
+        },
+    ],
     mistakes: {
-        minutes: 0.5,
+        minutes: 2,
         rows: [
             ['Starting with the hardest task', 'Start with the easiest check'],
             ['Changing five habits at once', 'Add one task at a time'],
@@ -186,18 +116,6 @@ export const habits = {
                 Deciding a task is not worth delegating is a useful finding.
                 Ask people to report those too.
             `,
-        },
-    },
-    recap: {
-        minutes: 0.5,
-        points: [
-            'Pick a task you repeat and can check.',
-            'Decide what success looks like before you start.',
-            'Keep, change, or drop it after 30 days.',
-        ],
-        nextStep: 'Do your first task once before Friday.',
-        notes: {
-            say: 'Leads into the closing. Keep the energy calm.',
         },
     },
 };

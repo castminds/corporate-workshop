@@ -2,17 +2,8 @@ export const prompts = {
     id: 'prompts',
     shortTitle: 'Prompts',
     title: 'Writing effective prompts',
-    opener: {
-        minutes: 0.5,
-        notes: {
-            say: `
-                A prompt is a set of instructions for someone who is capable
-                but has never met you. That is all the theory you need.
-            `,
-        },
-    },
     goal: {
-        minutes: 0.5,
+        minutes: 1,
         objective: `
             Turn a vague request into a prompt with a clear task, context,
             limits, format, audience, and definition of done.
@@ -70,12 +61,11 @@ export const prompts = {
                     text: [
                         `“Draft an email asking managers to submit March
                         expenses in the new system by April 9.`,
-                        `There are 40 managers, and most have not logged in
-                        yet. The old system closes on April 2.`,
-                        `Use only these facts. Keep it under 120 words, with
-                        the deadline first and three numbered steps.`,
-                        `A manager should know what to do after one reading.
-                        List anything I left out.”`,
+                        `Most of the 40 managers have not logged in yet. The
+                        old system closes April 2.`,
+                        `Use only these facts. Put the deadline first, then
+                        three numbered steps, in under 120 words.`,
+                        `They should know what to do after one reading.”`,
                     ],
                 },
             ],
@@ -92,31 +82,37 @@ export const prompts = {
                 `,
             },
         },
-        {
-            layout: 'table',
-            title: 'Find the six parts in the strong version',
-            minutes: 1.5,
-            headers: ['Part', 'Where it appears'],
-            rows: [
-                ['Task', 'Draft an email asking managers to submit expenses'],
-                ['Context', '40 managers, few logins, old system closing'],
-                ['Constraints', 'Use only these facts, under 120 words'],
-                ['Format', 'Deadline first, then three numbered steps'],
-                ['Audience', 'Managers who have not used the system'],
-                ['Success criteria', 'Clear what to do after one reading'],
-            ],
-            notes: {
-                say: `
-                    Point out the request to list anything left out. It
-                    invites the assistant to show gaps. It will not catch
-                    every gap, so you still read the draft yourself.
-                `,
-            },
+    ],
+    exercise: {
+        title: 'rewrite three weak prompts',
+        minutes: 7,
+        steps: [
+            'Read the three weak prompts in Part C.',
+            'Rewrite each one. Invent any details you need.',
+            'Trade with a partner. Ask, “What would you still have to guess?”',
+            'Add the answer to that question to your prompt.',
+        ],
+        handout: { file: 'practice-materials', label: 'Practice, Part C' },
+        success: 'Your partner has nothing left to guess.',
+        notes: {
+            say: `
+                Take four minutes to write and three to trade. If time is
+                short, do one prompt well.
+            `,
+            ask: 'What did your partner have to ask you?',
+            watch: `
+                Prompt 2, “Summarize this.” The missing part is usually the
+                reader and the decision they need to make. Sample rewrites are
+                in the answer key.
+            `,
         },
+    },
+    nextStep: 'Rewrite one prompt you already use every week.',
+    appendix: [
         {
             layout: 'steps',
             title: 'Improve the answer one change at a time',
-            minutes: 1.5,
+            minutes: 3,
             steps: [
                 ['Name it', `
                     Say what is wrong. “The second paragraph is too formal.”
@@ -144,32 +140,8 @@ export const prompts = {
             },
         },
     ],
-    exercise: {
-        title: 'rewrite three weak prompts',
-        minutes: 5.5,
-        steps: [
-            'Read the three weak prompts in Part C.',
-            'Rewrite each one. Invent any details you need.',
-            'Trade with a partner. Ask, “What would you still have to guess?”',
-            'Add the answer to that question to your prompt.',
-        ],
-        handout: { file: 'practice-materials', label: 'Practice, Part C' },
-        success: 'Your partner has nothing left to guess.',
-        notes: {
-            say: `
-                Take three minutes to write and two and a half to trade. If
-                time is short, do one prompt well.
-            `,
-            ask: 'What did your partner have to ask you?',
-            watch: `
-                Prompt 2, “Summarize this.” The missing part is usually the
-                reader and the decision they need to make. Sample rewrites are
-                in the answer key.
-            `,
-        },
-    },
     mistakes: {
-        minutes: 1,
+        minutes: 2,
         rows: [
             ['“Make it better”', 'Name the part and the change you want'],
             ['Asking for five things at once',
@@ -182,21 +154,6 @@ export const prompts = {
             say: `
                 Prompts copied from the internet can help as examples. They
                 rarely fit until you add your own context.
-            `,
-        },
-    },
-    recap: {
-        minutes: 0.5,
-        points: [
-            'Write for a capable colleague who has never met you.',
-            'Say how you will judge the result.',
-            'Change one thing at a time, then start fresh if needed.',
-        ],
-        nextStep: 'Rewrite one prompt you already use every week.',
-        notes: {
-            say: `
-                The one-page framework is in the handouts. Suggest keeping it
-                near the screen for the first two weeks.
             `,
         },
     },

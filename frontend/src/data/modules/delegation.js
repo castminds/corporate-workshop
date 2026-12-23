@@ -2,18 +2,8 @@ export const delegation = {
     id: 'delegation',
     shortTitle: 'Email and calendar',
     title: 'Connect email and calendar safely',
-    opener: {
-        minutes: 0.5,
-        notes: {
-            say: `
-                This module covers tools that can act in your accounts. A
-                wrong answer in a chat is easy to ignore. A wrong invitation
-                goes to other people.
-            `,
-        },
-    },
     goal: {
-        minutes: 0.5,
+        minutes: 1,
         objective: `
             Delegate a small email or calendar task, and review the draft
             before anything is saved or sent.
@@ -34,7 +24,7 @@ export const delegation = {
         {
             layout: 'points',
             title: 'Settle permissions before you connect',
-            minutes: 1.5,
+            minutes: 2,
             items: [
                 ['Approval', 'Has your company approved this connection?'],
                 ['Scope', 'Which mailboxes, calendars, and files can it see?'],
@@ -48,9 +38,10 @@ export const delegation = {
             ],
             notes: {
                 say: `
-                    Give the least access that gets the job done. If your
-                    company has not approved the connection, stop here and use
-                    the practice inbox.
+                    Give the least access that gets the job done. Start with
+                    reading only, move to drafts, and allow saving or sending
+                    last, one approved action at a time. If your company has
+                    not approved the connection, use the practice inbox.
                 `,
                 ask: 'Who in this company can approve a connection like this?',
                 watch: `
@@ -60,55 +51,9 @@ export const delegation = {
             },
         },
         {
-            layout: 'steps',
-            title: 'Move from reading to saving in stages',
-            minutes: 1,
-            steps: [
-                ['Read', `
-                    It finds and lists messages. Nothing changes in your
-                    account.
-                `],
-                ['Draft', `
-                    It prepares an event or a reply. You compare it with the
-                    source.
-                `],
-                ['Save or send', `
-                    You approve one action at a time, after reading it.
-                `],
-            ],
-            footnote: `
-                Disconnect anything you do not use, and review access when
-                your role changes.
-            `,
-            notes: {
-                say: `
-                    Stay at the first stage until it is boring. Move on only
-                    when you have checked several results and they were right.
-                `,
-            },
-        },
-        {
-            layout: 'steps',
-            title: 'Delegate in four parts',
-            minutes: 1,
-            steps: [
-                ['Source', 'Which message or calendar should it use?'],
-                ['Action', 'What exactly should it prepare?'],
-                ['Constraints', 'What must it include, avoid, or ask about?'],
-                ['Confirmation', 'What must it show you before it acts?'],
-            ],
-            notes: {
-                say: `
-                    Source, action, constraints, confirmation. The fourth part
-                    is the one people forget, and it is the one that protects
-                    you.
-                `,
-            },
-        },
-        {
             layout: 'compare',
             title: 'Tod’s meeting: weak and strong requests',
-            minutes: 2,
+            minutes: 2.5,
             panels: [
                 {
                     label: 'Weak',
@@ -126,9 +71,8 @@ export const delegation = {
                         since Monday, March 1.`,
                         `<strong>Action:</strong> Draft a 45-minute event for
                         March 3 at 2:00 p.m. Mountain on my Work calendar.`,
-                        `<strong>Constraints:</strong> Invite only Tod. Use
-                        only that email. If anything else could match, ask
-                        me.`,
+                        `<strong>Constraints:</strong> Invite only Tod. If
+                        anything else could match, ask me.`,
                         `<strong>Confirmation:</strong> Show me the draft and
                         any conflicts before you save.”`,
                     ],
@@ -136,8 +80,9 @@ export const delegation = {
             ],
             notes: {
                 say: `
-                    Read the weak version and ask the room to list what is
-                    missing. You are looking for sender, subject, dates to
+                    The pattern has four parts: source, action, constraints,
+                    and confirmation. Read the weak version first and ask the
+                    room to list what is missing. You are looking for sender, subject, dates to
                     search, time zone, duration, attendees, which calendar,
                     and a look at the draft before it is saved.
                 `,
@@ -176,10 +121,43 @@ export const delegation = {
                 `,
             },
         },
+    ],
+    exercise: {
+        title: 'read first, then draft',
+        minutes: 7,
+        steps: [
+            'Use the practice inbox in Part E, not your own.',
+            `Read-only: ask which messages need a date, decision, or reply.
+            Ask for the exact words that show it.`,
+            'Draft: write a four-part request for Tod’s floor plan review.',
+            'Compare the draft event with the email and the calendar.',
+        ],
+        handout: { file: 'practice-materials', label: 'Practice, Part E' },
+        success: `
+            Your draft shows a date, time zone, length, room, and any
+            conflict.
+        `,
+        notes: {
+            say: `
+                Two minutes for the read-only task, four for the draft, and
+                one to compare.
+                People without a tool can fill in the delegation card and
+                trade with a partner, who plays the assistant.
+            `,
+            ask: 'What did you have to decide that the assistant could not?',
+            watch: `
+                The practice inbox has two people named Tod, a calendar
+                conflict, and a newsletter with a planted instruction. The
+                answer key covers all three.
+            `,
+        },
+    },
+    nextStep: 'Look at what your assistant can already access.',
+    appendix: [
         {
             layout: 'compare',
             title: 'A message can contain instructions that are not yours',
-            minutes: 1,
+            minutes: 3,
             panels: [
                 {
                     label: 'Hidden in a newsletter',
@@ -215,37 +193,8 @@ export const delegation = {
             },
         },
     ],
-    exercise: {
-        title: 'read first, then draft',
-        minutes: 5,
-        steps: [
-            'Use the practice inbox in Part E, not your own.',
-            `Read-only: ask which messages need a date, decision, or reply.
-            Ask for the exact words that show it.`,
-            'Draft: write a four-part request for Tod’s floor plan review.',
-            'Compare the draft event with the email and the calendar.',
-        ],
-        handout: { file: 'practice-materials', label: 'Practice, Part E' },
-        success: `
-            Your draft shows a date, time zone, length, room, and any
-            conflict.
-        `,
-        notes: {
-            say: `
-                Two minutes for the read-only task and three for the draft.
-                People without a tool can fill in the delegation card and
-                trade with a partner, who plays the assistant.
-            `,
-            ask: 'What did you have to decide that the assistant could not?',
-            watch: `
-                The practice inbox has two people named Tod, a calendar
-                conflict, and a newsletter with a planted instruction. The
-                answer key covers all three.
-            `,
-        },
-    },
     mistakes: {
-        minutes: 0.5,
+        minutes: 2,
         rows: [
             ['Connecting everything on the first day',
                 'Start with one read-only task'],
@@ -260,21 +209,6 @@ export const delegation = {
             say: `
                 If the company has not approved connections yet, frame this as
                 preparation. The pattern also works with text you paste in.
-            `,
-        },
-    },
-    recap: {
-        minutes: 0.5,
-        points: [
-            'Get approval, then give the least access that works.',
-            'Source, action, constraints, confirmation.',
-            'Nothing is saved or sent until you have read it.',
-        ],
-        nextStep: 'Look at what your assistant can already access.',
-        notes: {
-            say: `
-                Many people are surprised by what is already connected. If
-                something looks wrong, contact IT and do not guess.
             `,
         },
     },

@@ -108,19 +108,6 @@ function renderColumns({ columns, footnote }) {
         ${footnote ? `<p class="footnote">${footnote}</p>` : ''}`;
 }
 
-function renderSchedule({ blocks, footnote }) {
-    return `
-        <ol class="schedule">${renderEach(blocks, block => `
-            <li class="${block.isFocus ? 'is-focus' : ''}"
-                style="--length: ${block.length}">
-                <span>${block.time}</span>
-                <strong>${block.label}</strong>
-                <span>${block.detail}</span>
-            </li>`)}
-        </ol>
-        ${footnote ? `<p class="footnote">${footnote}</p>` : ''}`;
-}
-
 /** Match each layout name used in the data files to its renderer. */
 export const slideLayouts = {
     points: renderPoints,
@@ -130,5 +117,4 @@ export const slideLayouts = {
     prompt: renderPrompt,
     bars: renderBars,
     columns: renderColumns,
-    schedule: renderSchedule,
 };
