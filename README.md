@@ -4,6 +4,8 @@ A workshop that teaches non-technical employees to use AI assistants in daily wo
 
 Created by Carli Cast, CAST Minds.
 
+**[Open the live site](https://castminds-corporate-workshop.netlify.app)**
+
 ![Six slides from the deck: the cover, a data-sorting slide, the six parts of a prompt, a prompt comparison, an exercise, and the verification loop in the dark theme](docs/slides.png)
 
 ## At a glance
@@ -155,7 +157,7 @@ scripts/                Contrast, content, and slide checks, and the handout
 DESIGN.md               Design reasons and how to re-skin the site
 FACILITATOR.md          Agendas, room setup, and discussion questions
 EVALUATION.md           Rubric, surveys, and knowledge check
-SOURCES.md              Sources, and claims that still need one
+SOURCES.md              Sources, their limits, and product pages
 ```
 
 ## Decisions
@@ -171,7 +173,7 @@ SOURCES.md              Sources, and claims that still need one
 
 ## Sources and limitations
 
-[SOURCES.md](SOURCES.md) lists supported claims and every claim that still needs a primary source. The slides contain no research statistics.
+[SOURCES.md](SOURCES.md) lists the source for each research claim and what that source does not show. The slides contain no research statistics.
 
 - The workshop has not yet been evaluated with participants. Timings are planned, not measured.
 - It is general education, not legal, security, medical, or HR advice. Company policy takes priority.
