@@ -2,8 +2,6 @@
 
 A workshop that teaches non-technical employees to use AI assistants in daily work: what to keep out, how to ask, how to check, and what to leave to a person. It includes a slide deck, printable handouts, a facilitator guide, and an evaluation plan.
 
-Created by Carli Cast, CAST Minds.
-
 **[Open the live site](https://castminds-corporate-workshop.netlify.app)**
 
 ![Six slides from the deck: the cover, a data-sorting slide, the six parts of a prompt, a prompt comparison, an exercise, and the verification loop in the dark theme](docs/slides.png)
